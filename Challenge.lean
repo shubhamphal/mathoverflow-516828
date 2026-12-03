@@ -5,6 +5,8 @@ public import Mathlib.MeasureTheory.Measure.Hausdorff
 
 @[expose] public section
 
+set_option maxSynthPendingDepth 3
+
 namespace Mathoverflow516828
 
 open MeasureTheory Filter Set

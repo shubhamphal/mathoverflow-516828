@@ -3873,7 +3873,8 @@ theorem iterated_linear_combination_measure_zero {n : ℕ} {s : ℝ}
     intro S₁ S₂ w
     have hraw :=
       bilipschitz_sum_measure_zero hs E E B hσE hσE hσB
-        S₁.antilipschitz S₁.lipschitz S₂.antilipschitz S₂.lipschitz w
+        S₁.antilipschitz S₁.toContinuousLinearMap.lipschitz S₂.antilipschitz
+        S₂.toContinuousLinearMap.lipschitz w
     simp only [μ, normalizedHausdorff]
     rw [Measure.prod_smul_left, Measure.prod_smul_right, Measure.smul_apply, Measure.smul_apply,
       smul_eq_mul, smul_eq_mul, hraw, mul_zero, mul_zero]
@@ -4995,8 +4996,8 @@ theorem embeddedCube_sum_prob_eq {n k : ℕ} (hk : k ≤ n) :
         exact ⟨hyS, y, hyQ, rfl⟩
       · rintro ⟨hxS, y, hyQ, rfl⟩
         exact ⟨y, ⟨hxS, hyQ⟩, rfl⟩
-    simp only [normalizedHausdorff, hEmeas, ← hmap_H, Measure.map_smul]
-    rfl
+    simp only [normalizedHausdorff, hEmeas, ← hmap_H]
+    rw [Measure.map_smul]; exact hι_iso.continuous.aemeasurable
   -- Push νk forward along the additive homeomorphism e to Fin k → ℝ and invoke Haar uniqueness.
   let νpi : Measure (Fin k → ℝ) := νk.map e
   have hνpi_add : Measure.IsAddLeftInvariant νpi := by
@@ -5041,7 +5042,7 @@ theorem embeddedCube_sum_prob_eq {n k : ℕ} (hk : k ≤ n) :
         Measure.restrict_apply hSm,
         Measure.map_apply e.continuous.measurable (hSm.inter hQpicomp.isClosed.measurableSet),
         preimage_inter, ← hQeq]
-    simp only [normalizedHausdorff, Measure.map_smul]
+    dsimp only [normalizedHausdorff]; rw [Measure.map_smul (hf := e.continuous.aemeasurable)]
     change (νk Qk)⁻¹ • (νk.restrict Qk).map e = _
     have hsmul' : νpi = (c : ENNReal) • (volume : Measure (Fin k → ℝ)) := by
       ext S hSm
