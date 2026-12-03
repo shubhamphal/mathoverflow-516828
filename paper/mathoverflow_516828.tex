@@ -1,0 +1,749 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.6in}
+\setlength{\oddsidemargin}{0.15in}
+\setlength{\evensidemargin}{0.15in}
+\setlength{\topmargin}{0.0in}
+\setlength{\emergencystretch}{1.5em}
+
+\setlist[enumerate]{leftmargin=2.2em,itemsep=2pt,topsep=4pt}
+\setlist[itemize]{leftmargin=2.0em,itemsep=2pt,topsep=4pt}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{problem}{Problem}
+
+\newcommand{\res}{\mathbin{\vrule height 1.4ex depth 0pt width 0.12ex\vrule height 0.12ex depth 0pt width 1.0ex}}
+\newcommand{\leanid}[1]{\texttt{\small #1}}
+\newcommand{\leandecl}[2]{\texttt{\small #1}\ (\texttt{\small L#2})}
+
+\title[Additive Non-Closure for Sets of Non-Integer Hausdorff Dimension]{Almost-Sure Additive Non-Closure and Approximate-Period Rigidity for Sets of Non-Integer Hausdorff Dimension}
+
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+
+\subjclass[2020]{Primary 28A78; Secondary 11B13, 49Q15, 60D05}
+\keywords{Hausdorff measure, non-integer Hausdorff dimension, sumsets, additive return probability, approximate translation periods, convolution singularity, Vitali covering lemma, Frostman measures, self-similar Cantor sets}
+
+\begin{document}
+
+\begin{abstract}
+Let $E \subseteq \mathbb{R}^n$ have positive finite $s$-dimensional Hausdorff measure, $0 < \mathcal{H}^s(E) < \infty$, where $s \in \mathbb{R}$ is not an integer, and equip $E$ with its normalized $s$-dimensional Hausdorff probability measure $\mu_E = \mathcal{H}^s(E)^{-1}(\mathcal{H}^s\res E)$. On November 10, 2026, Nate River asked whether two independent samples $x, y$ drawn from $\mu_E$ necessarily satisfy $\mathbb{P}(x + y \in E) = 0$.
+
+We answer this question unconditionally in the affirmative for every ambient dimension $n \ge 0$, every non-integer real parameter $s \in \mathbb{R}$, and every subset $E \subseteq \mathbb{R}^n$ with $0 < \mathcal{H}^s(E) < \infty$, without imposing any measurability hypothesis on $E$. The proof is completely self-contained and yields a broader rigidity theory for additive and bi-Lipschitz interactions of non-integer-dimensional Hausdorff measures. From an elementary spherical upper $s$-density sandwich $2^{-s} \le \Theta^{*s}(A, x) \le 5^s$ proved via Vitali covering, we establish a quantitative approximate-period rigidity theorem: for every $n \ge 1$, every non-integer $s \in (0, n)$ with $k = \lfloor s \rfloor \in \{0, \ldots, n - 1\}$, and every $t \ge s$, there is an explicit closed-form threshold $\eta(n, s, t) \in (0, 1)$ such that for every Borel set $A \subseteq \mathbb{R}^n$ with $0 < \mathcal{H}^s(A) < \infty$, every $\sigma$-finite-$\mathcal{H}^t$ subset $H$ of $P_{s, \eta(n, s, t)}(A) = \{h \in \mathbb{R}^n : \mathcal{H}^s((A + h) \triangle A) < \eta(n, s, t)\,\mathcal{H}^s(A)\}$ satisfies $\mathcal{H}^t(H) = 0$. The two strict fractional-part inequalities $t - k \ge s - k > 0$ and $(k + 1) - s > 0$ play complementary geometric roles, the former extracting a quantitatively non-degenerate $(k + 1)$-simplex in $H$ at a positive-density scale and the latter forcing $M^{s - (k + 1)}$ decay of a localized $M^{k + 1}$-point simplex-grid average against a fine Hausdorff cover of $A$. A double-$L^1$-separability pigeonhole argument then shows that $((\mathcal{H}^s\res E_1) \times (\mathcal{H}^s\res E_2))(\{(x, y) : x + y \in E_3\}) = 0$ for all $\sigma$-finite-$\mathcal{H}^s$ triples $E_1, E_2, E_3 \subseteq \mathbb{R}^n$. As consequences, the convolution of any two $\sigma$-finite-$\mathcal{H}^s$ restrictions is mutually singular with every third; every $\sigma$-finite-$\mathcal{H}^s$ additive subsemigroup of $\mathbb{R}^n$ (including every $F_\sigma$ additive subgroup) is $\mathcal{H}^s$-null; bi-Lipschitz images obey $((\mathcal{H}^s\res E_1) \times (\mathcal{H}^s\res E_2))(\{(x, y) : f_1(x) + f_2(y) + v \in E_3\}) = 0$; and for every $m \ge 2$, invertible linear maps $T_0, \ldots, T_{m - 1} \in \mathrm{GL}_n(\mathbb{R})$, and shift $v \in \mathbb{R}^n$, one has $\mu_E^{\otimes m}(\{x : \sum_{i = 0}^{m - 1} T_i(x_i) + v \in E\}) = 0$. Finally, we establish non-vacuity across all $n \ge 1$ and $s \in (0, n)$ via explicit self-similar Cantor cubes satisfying $(1 - 2^{1 - n/s})^s \le \mathcal{H}^s(C_{2^{-n/s}}^n) \le n^{s/2}$, and prove the complete dimension dichotomy: universal vanishing of $\mathbb{P}(x + y \in E)$ holds if and only if $s \notin \{0, 1, \ldots, n\}$, with embedded compact $k$-cubes attaining exact additive return probability $(3/4)^k$ for each $k \in \{0, 1, \ldots, n\}$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+\subsection{Problem formulation and background}
+
+Throughout this paper, $\mathbb{R}^n$ is endowed with the standard Euclidean norm $\|x\| = (\sum_{i = 0}^{n - 1} x_i^2)^{1/2}$, Euclidean metric $d(x, y) = \|x - y\|$, and Borel $\sigma$-algebra. For a real parameter $s \in \mathbb{R}$ and a subset $E \subseteq \mathbb{R}^n$, we denote by $\mathcal{H}^s(E) \in [0, \infty]$ the (unnormalized) $s$-dimensional Hausdorff outer measure
+
+\begin{equation}\tag{1.1}
+\mathcal{H}^s(E) := \sup_{\delta > 0} \mathcal{H}^s_\delta(E), \qquad \mathcal{H}^s_\delta(E) := \inf \Bigl\{ \sum_{j = 0}^\infty (\mathrm{diam}\,U_j)^s : E \subseteq \bigcup_{j = 0}^\infty U_j,\ \mathrm{diam}\,U_j \le \delta \Bigr\},
+\end{equation}
+
+where empty sets contribute $0$ to the sum (and for $s < 0$ a singleton $\{x\}$ has $(\mathrm{diam}\{x\})^s = 0^s = \infty$); see Falconer \cite{Falconer1985}, Federer \cite[Section 2.10.2]{Federer1996}, and Mattila \cite[Chapter 4]{Mattila1995}. By Carath\'eodory's metric outer measure criterion, every Borel subset of $\mathbb{R}^n$ is $\mathcal{H}^s$-measurable, and $\mathcal{H}^s$ is Borel regular: every subset $E \subseteq \mathbb{R}^n$ is contained in a Borel hull $\widetilde{E} \supseteq E$ with $\mathcal{H}^s(\widetilde{E}) = \mathcal{H}^s(E)$. Whenever $\alpha_s \in (0, \infty)$ is any positive finite geometric normalization factor, replacing $\mathcal{H}^s$ by $\alpha_s \mathcal{H}^s$ leaves both the class of $s$-sets (subsets $E \subseteq \mathbb{R}^n$ with $0 < \mathcal{H}^s(E) < \infty$) and the normalized probability measure
+
+\begin{equation}\tag{1.2}
+\mu_E := \frac{1}{\mathcal{H}^s(E)} (\mathcal{H}^s\res E), \qquad \mu_E(B) = \frac{\mathcal{H}^s(B \cap E)}{\mathcal{H}^s(E)} \quad (B \subseteq \mathbb{R}^n \text{ Borel}),
+\end{equation}
+
+identically unchanged. Notice that $\mu_E$ is a well-defined Borel probability measure on $\mathbb{R}^n$ whenever $0 < \mathcal{H}^s(E) < \infty$, even if $E$ itself is not assumed Borel or $\mathcal{H}^s$-measurable, because $\mu_E(\mathbb{R}^n) = \mathcal{H}^s(E)^{-1}\mathcal{H}^s(\mathbb{R}^n \cap E) = 1$.
+
+In an earlier MathOverflow question \cite{River2026a} (May 15, 2026), Nate River asked whether a positive-dimensional set $E \subseteq \mathbb{R}^n$ with $0 < \mathcal{H}^s(E) < \infty$ can be almost closed under addition in the sense that the additive return probability $(\mu_E \times \mu_E)(\{(x, y) \in \mathbb{R}^n \times \mathbb{R}^n : x + y \in E\})$ approaches $1$. In an answer to \cite{River2026a} (with its follow-up sharpening), Sa\'ul RM established via a half-space projection inequality that $(\mu_E \times \mu_E)(\{(x, y) : x + y \notin E\}) \ge 1/4$ for all $s > 0$ and $n \ge 1$ (sharp at $s = 1$ for $E = [-1, 1]$, as observed by Sean Eberhard), and remarked that one would expect the additive return probability to vanish altogether whenever $s$ is not an integer. Motivated by this observation, Nate River posed the following question on MathOverflow \cite{River2026b} (November 10, 2026):
+
+\begin{problem}[{Nate River \cite{River2026b}}]
+Let $E \subseteq \mathbb{R}^n$ have nonzero finite $s$-dimensional Hausdorff measure, where $s \in \mathbb{R}$ is not an integer, and let $\mu_E$ be the normalized $s$-dimensional Hausdorff probability measure on $E$. Given independent samples $x$ and $y$ drawn from $\mu_E$, determine whether $(\mu_E \times \mu_E)(\{(x, y) \in \mathbb{R}^n \times \mathbb{R}^n : x + y \in E\}) = 0$.
+\end{problem}
+
+The subtlety of this problem lies in two classical phenomena from additive fractal geometry that pull in opposite directions:
+
+\begin{enumerate}
+
+\item \emph{Existence of non-integer-dimensional subgroups and non-expanding sumsets.} Erd\H{o}s and Volkmann \cite{ErdosVolkmann1966} constructed Borel (indeed $F_\sigma$) additive subgroups $G \subseteq \mathbb{R}$ of every prescribed Hausdorff dimension $s \in (0, 1)$, and K\"orner \cite{Korner2008} constructed compact and $F_\sigma$ sets of arbitrary fractional dimension satisfying $\dim_{\mathrm{H}}(E + E) = \dim_{\mathrm{H}}(E)$ via Baire category methods. Moreover, by Davies's subset theorem \cite{Davies1952}, every Borel set of infinite $\mathcal{H}^s$-measure contains compact subsets of arbitrary positive finite $\mathcal{H}^s$-measure. As Willie Wong pointed out in a comment on \cite{River2026b}, any set $E$ for which both $E$ and $E + E$ have positive finite $\mathcal{H}^s$-measure (or any fractional-dimensional additive subgroup of positive finite $\mathcal{H}^s$-measure) would immediately yield a counterexample; conversely, Elekes and Keleti \cite{ElekesKeleti2006} proved that every Borel additive subgroup of $\mathbb{R}$ that is \emph{not} $F_\sigma$ is null or non-$\sigma$-finite for every translation-invariant Borel measure, leaving $F_\sigma$ subgroups and general sets without algebraic closure outside the scope of descriptive set-theoretic obstructions.
+
+\item \emph{Failure of translation continuity and lack of exact algebraic structure.} Assuming $(\mu_E \times \mu_E)(\{(x, y) : x + y \in E\}) > 0$ imposes neither $E + E \subseteq E$ nor $\mathcal{H}^s(E + E) < \infty$: the full sumset $E + E$ may well have strictly larger Hausdorff dimension (even positive Lebesgue measure), while a positive-measure subset of pairs $(x, y) \in E \times E$ still lands back in $E$. Furthermore, unlike Lebesgue measure ($s = n$), the map $h \mapsto \mathcal{H}^s((A + h) \triangle A)$ is completely discontinuous at $h = 0$ when $s < n$, and Marstrand's classical density theorem \cite{Marstrand1954} (together with its higher-dimensional extensions by Mattila \cite[Theorem 14.10]{Mattila1995} and Preiss \cite{Preiss1987}), which rules out the existence of positive finite spherical limits $\lim_{r \downarrow 0} (2r)^{-s}\mathcal{H}^s(A \cap \overline{B}(x, r))$ for non-integer $s$, does not directly preclude approximate translation invariance of $A$ along a sparse fractal set $H$ of dimension $s$ whose own density also oscillates across scales.
+
+\end{enumerate}
+
+\subsection{Statement of main results}
+
+We resolve Nate River's problem \cite{River2026b} unconditionally in the affirmative and establish a suite of quantitative rigidity, convolution-singularity, algebraic, bi-Lipschitz, and dimension-dichotomy theorems. All definitions and proofs are formalized in Lean 4 within the \leandecl{Mathoverflow516828}{41} namespace, with normalized Hausdorff measure \leandecl{normalizedHausdorff}{46} and its probability-measure property \leandecl{isProbabilityMeasure\_normalizedHausdorff}{117}.
+
+\begin{theorem}[{Affirmative resolution of MathOverflow 516828}]
+
+\textup{(\leandecl{mathoverflow\_516828}{3607}; \leandecl{mathoverflow\_516828\_measurable}{3627}).} Let $n \ge 0$ be an integer, let $s \in \mathbb{R} \setminus \mathbb{Z}$ be any non-integer real number, and let $E \subseteq \mathbb{R}^n$ be any subset (not assumed Borel or $\mathcal{H}^s$-measurable) satisfying $0 < \mathcal{H}^s(E) < \infty$. Writing $\mu_E = \mathcal{H}^s(E)^{-1}(\mathcal{H}^s\res E)$, one has
+
+\begin{equation}\tag{1.3}
+(\mu_E \times \mu_E)\bigl(\{(x, y) \in \mathbb{R}^n \times \mathbb{R}^n : x + y \in E\}\bigr) = 0.
+\end{equation}
+
+\end{theorem}
+
+The geometric core behind Theorem 1.1 is an explicit quantitative approximate-period rigidity theorem. Call a subset $E \subseteq \mathbb{R}^n$ \emph{$\sigma$-finite for $\mathcal{H}^t$} (\leandecl{IsSigmaFiniteHausdorff}{52}) if there exist sets $(F_i)_{i = 0}^\infty$ in $\mathbb{R}^n$ such that $E \subseteq \bigcup_{i = 0}^\infty F_i$ and $\mathcal{H}^t(F_i) < \infty$ for every $i \ge 0$. For $A \subseteq \mathbb{R}^n$ and $\eta \in \mathbb{R}$, define the $\eta$-approximate translation period set (\leandecl{approxPeriodSet}{82}) and exact translation symmetry set (\leandecl{exactSymmetrySet}{90}) by
+
+\begin{equation}\tag{1.4}
+\begin{aligned}
+P_{s, \eta}(A) &:= \bigl\{ h \in \mathbb{R}^n : \mathcal{H}^s\bigl((A + h) \triangle A\bigr) < \eta\,\mathcal{H}^s(A) \bigr\}, \\
+\mathrm{Sym}_s(A) &:= \bigl\{ h \in \mathbb{R}^n : \mathcal{H}^s\bigl((A + h) \triangle A\bigr) = 0 \bigr\},
+\end{aligned}
+\end{equation}
+
+where $A + h := \{x + h : x \in A\}$ and $X \triangle Y := (X \setminus Y) \cup (Y \setminus X)$. For $n \ge 1$, $s \in (0, n) \setminus \mathbb{Z}$ with $k := \lfloor s \rfloor \in \{0, \ldots, n - 1\}$, and $t \ge s$, define the explicit constants (\leandecl{approxPeriodThreshold}{67}):
+
+\begin{equation}\tag{1.5}
+\begin{aligned} c_0(t) &:= 2 \cdot 24^t, \\ \varepsilon_0(n, s, t) &:= \min\Bigl(\frac{1}{5},\ \bigl(2^{t + 1} c_0(t) (3\sqrt{n})^k\bigr)^{-1/(t - k)}\Bigr), \\ \gamma_0(n, s, t) &:= \varepsilon_0(n, s, t)\,\Bigl(1 + \frac{2}{\varepsilon_0(n, s, t)}\Bigr)^{-k}, \\ N_{\mathrm{grid}}(n, s, t) &:= \Bigl\lceil \frac{8\sqrt{n}}{\gamma_0(n, s, t)} \Bigr\rceil, \\ K(n, s, t) &:= 2 \cdot 12^s (n + 1)^s N_{\mathrm{grid}}(n, s, t)^n c_0(t), \\ M(n, s, t) &:= \bigl\lceil (2 K(n, s, t))^{1/(k + 1 - s)} \bigr\rceil + 1, \\ \eta(n, s, t) &:= \frac{1}{8 n M(n, s, t)} \in \Bigl(0, \frac{1}{8}\Bigr]. \end{aligned}
+\end{equation}
+
+Note that $\eta(n, s, t) \in (0, 1)$ (\leandecl{approxPeriodThreshold\_mem\_Ioo}{1188}) depends solely on $(n, s, t)$ and is completely independent of the set $A$ and its measure $\mathcal{H}^s(A)$.
+
+\begin{theorem}[{Quantitative approximate-period and symmetry rigidity}]
+
+Let $n \ge 1$, let $s \in (0, n) \setminus \mathbb{Z}$, let $t \ge s$, and let $A \subseteq \mathbb{R}^n$ be a Borel set with $0 < \mathcal{H}^s(A) < \infty$. If $H \subseteq P_{s, \eta(n, s, t)}(A)$ is any subset (not assumed measurable) that is $\sigma$-finite for $\mathcal{H}^t$, then $\mathcal{H}^t(H) = 0$ \textup{(\leandecl{approx\_period\_hausdorff\_zero}{2889})}. In particular, for every $n \ge 0$, every $s \in \mathbb{R} \setminus \mathbb{Z}$, every $t \ge s$, and every Borel set $A \subseteq \mathbb{R}^n$ with $0 < \mathcal{H}^s(A) < \infty$, every $\sigma$-finite-$\mathcal{H}^t$ subset $H \subseteq \mathrm{Sym}_s(A)$ satisfies $\mathcal{H}^t(H) = 0$ \textup{(\leandecl{exact\_symmetry\_hausdorff\_zero}{2918})}.
+
+\end{theorem}
+
+Notice that allowing any $t \ge s$ in Theorem 1.2 strictly strengthens the $t = s$ case, since a set of positive finite $\mathcal{H}^t$-measure with $t > s$ has non-$\sigma$-finite $\mathcal{H}^s$-measure. By contrast, the lower restriction $t > \lfloor s \rfloor$ cannot be dropped: in $\mathbb{R}^2$ for $s = 1 + \alpha \in (1, 2)$, a product $A = C \times [0, 1]$ of an $\alpha$-set $C \subseteq \mathbb{R}$ with $[0, 1]$ satisfies $0 < \mathcal{H}^s(A) < \infty$, while $P_{s, \eta}(A)$ contains the vertical segment $\{0\} \times (-\eta/2, \eta/2)$ of positive finite $\mathcal{H}^1$-measure ($t = 1 = \lfloor s \rfloor$). Moreover, for the exact symmetry group $\mathrm{Sym}_s(A)$, Theorem 1.2 together with Davies's subset theorem \cite{Davies1952} implies in particular that every Borel subset $K \subseteq \mathrm{Sym}_s(A)$ satisfies $\dim_{\mathrm{H}}(K) \le s$ and has either zero or non-$\sigma$-finite $\mathcal{H}^s$-measure.
+
+Combining Theorem 1.2 (at $t = s$) with a double-$L^1$-separability concentration argument yields an asymmetric $\sigma$-finite triple theorem and its convolution and subsemigroup corollaries.
+
+\begin{theorem}[{Asymmetric $\sigma$-finite sumsets, convolution singularity, and additive subsemigroups}]
+
+Let $n \ge 0$ and $s \in \mathbb{R} \setminus \mathbb{Z}$, and let $E_1, E_2, E_3 \subseteq \mathbb{R}^n$ be arbitrary (not necessarily measurable) subsets that are $\sigma$-finite for $\mathcal{H}^s$.
+
+\begin{enumerate}
+
+\item \textup{(\leandecl{sigma\_finite\_sumset\_measure\_zero}{3317}.)} One has
+
+\begin{equation}\tag{1.6}
+\bigl((\mathcal{H}^s\res E_1) \times (\mathcal{H}^s\res E_2)\bigr)\bigl(\{(x, y) \in \mathbb{R}^n \times \mathbb{R}^n : x + y \in E_3\}\bigr) = 0.
+\end{equation}
+
+\item \textup{(\leandecl{ae\_translate\_inter\_hausdorff\_zero}{3448}.)} For $(\mathcal{H}^s\res E_2)$-almost every $y \in \mathbb{R}^n$, the translated intersection satisfies $\mathcal{H}^s((E_1 + y) \cap E_3) = 0$.
+
+\item \textup{(\leandecl{convolution\_mutuallySingular\_hausdorff}{3520}.)} The convolution $(\mathcal{H}^s\res E_1) * (\mathcal{H}^s\res E_2)$, defined as the pushforward of $(\mathcal{H}^s\res E_1) \times (\mathcal{H}^s\res E_2)$ under $(x, y) \mapsto x + y$, and $\mathcal{H}^s\res E_3$ are mutually singular.
+
+\item \textup{(\leandecl{additive\_subsemigroup\_hausdorff\_zero}{3553}.)} Every subset $S \subseteq \mathbb{R}^n$ closed under addition ($x + y \in S$ for all $x, y \in S$) that is $\sigma$-finite for $\mathcal{H}^s$ satisfies $\mathcal{H}^s(S) = 0$.
+
+\end{enumerate}
+
+\end{theorem}
+
+Part 4 shows that every additive subsemigroup or subgroup $S \subseteq \mathbb{R}^n$ (without any Borel or non-$F_\sigma$ restriction, thus covering the $F_\sigma$ subgroups of Erd\H{o}s and Volkmann \cite{ErdosVolkmann1966}) is either $\mathcal{H}^s$-null or has non-$\sigma$-finite $\mathcal{H}^s$-measure for every non-integer $s$, and part 1 shows equally that no K\"orner-type set \cite{Korner2008} with $\dim_{\mathrm{H}}(E + E) = \dim_{\mathrm{H}}(E) = s \notin \mathbb{Z}$ can have both $0 < \mathcal{H}^s(E) < \infty$ and $\sigma$-finite $\mathcal{H}^s(E + E)$. Indeed, even if a subset $F \subseteq E + E$ has $\sigma$-finite $\mathcal{H}^s$-measure, the convolution $\mu_E * \mu_E$ assigns mass $0$ to $F$.
+
+Because the asymmetric triple statement in Theorem 1.3 imposes no relation among $E_1, E_2, E_3$ beyond $\sigma$-finiteness for $\mathcal{H}^s$, and bi-Lipschitz maps preserve both $\mathcal{H}^s$-nullity and $\mathcal{H}^s$-$\sigma$-finiteness, we obtain without any Jacobian theory a general nonlinear bi-Lipschitz extension and an $m$-fold invertible linear extension.
+
+\begin{theorem}[{Bi-Lipschitz, arithmetic-progression, and $m$-fold linear extensions}]
+
+Let $n \ge 0$ and $s \in \mathbb{R} \setminus \mathbb{Z}$.
+
+\begin{enumerate}
+
+\item \textup{(\leandecl{bilipschitz\_sum\_measure\_zero}{3662}.)} Let $E_1, E_2, E_3 \subseteq \mathbb{R}^n$ be $\sigma$-finite for $\mathcal{H}^s$, let $f_1, f_2 : \mathbb{R}^n \to \mathbb{R}^n$ be bi-Lipschitz maps (satisfying $\|x - y\| \le K_i\|f_i(x) - f_i(y)\|$ and $\|f_i(x) - f_i(y)\| \le L_i\|x - y\|$ for all $x, y \in \mathbb{R}^n$ and some constants $K_i, L_i \in [0, \infty)$), and let $v \in \mathbb{R}^n$. Then
+
+\begin{equation}\tag{1.7}
+\bigl((\mathcal{H}^s\res E_1) \times (\mathcal{H}^s\res E_2)\bigr)\bigl(\{(x, y) \in \mathbb{R}^n \times \mathbb{R}^n : f_1(x) + f_2(y) + v \in E_3\}\bigr) = 0.
+\end{equation}
+
+\item \textup{(\leandecl{sum\_diff\_midpoint\_measure\_zero}{3797}.)} For every $E \subseteq \mathbb{R}^n$ with $0 < \mathcal{H}^s(E) < \infty$, independent samples $x, y \sim \mu_E$ simultaneously satisfy $\mathbb{P}(x + y \in E) = 0$, $\mathbb{P}(x - y \in E) = 0$, and $\mathbb{P}(\frac{1}{2}(x + y) \in E) = 0$ (almost-sure absence of three-term arithmetic progressions).
+
+\item For every $E \subseteq \mathbb{R}^n$ with $0 < \mathcal{H}^s(E) < \infty$, every integer $m \ge 2$, any invertible linear maps $T_0, \ldots, T_{m - 1} \in \mathrm{GL}_n(\mathbb{R})$, and any shift $v \in \mathbb{R}^n$,
+
+\begin{equation}\tag{1.8}
+\mu_E^{\otimes m}\Bigl(\Bigl\{(x_0, \ldots, x_{m - 1}) \in (\mathbb{R}^n)^m : \sum_{i = 0}^{m - 1} T_i(x_i) + v \in E\Bigr\}\Bigr) = 0;
+\end{equation}
+
+this gives \textup{\leandecl{iterated\_linear\_combination\_measure\_zero}{3850}}, and taking $T_i = \mathrm{id}$ and $v = 0$ gives $\mu_E^{\otimes m}(\{(x_0, \ldots, x_{m - 1}) : x_0 + \dots + x_{m - 1} \in E\}) = 0$ for all $m \ge 2$ \textup{(\leandecl{iterated\_sum\_measure\_zero}{3949})}.
+
+\end{enumerate}
+
+\end{theorem}
+
+Finally, we pair Theorem 1.1 with both an explicit compact non-vacuity construction covering every $n \ge 1$ and every $s \in (0, n)$ and a sharp necessary-and-sufficient classification across all $(n, s) \in \mathbb{N} \times \mathbb{R}$.
+
+\begin{theorem}[{Explicit Cantor non-vacuity and sharp integer dichotomy}]
+
+\leavevmode
+
+\begin{enumerate}
+
+\item \textup{(\leandecl{selfSimilarCantor\_hausdorffMeasure\_bounds}{4398}.)} For every integer $n \ge 1$ and every real $s \in (0, n)$, let $\lambda := 2^{-n/s} \in (0, 1/2)$ and let $C_\lambda^n \subseteq [0, 1]^n$ be the compact self-similar Cantor cube (\leandecl{selfSimilarCantor}{98}). Then
+
+\begin{equation}\tag{1.9}
+0 < \bigl(1 - 2^{1 - n/s}\bigr)^s \le \mathcal{H}^s(C_\lambda^n) \le n^{s/2} < \infty.
+\end{equation}
+
+\item \textup{(\leandecl{embeddedCube\_sum\_prob\_eq}{4881}.)} For every $n \ge 0$ and every integer $k \in \{0, 1, \ldots, n\}$, the compact embedded cube $E_{n, k} := [-1, 1]^k \times \{0\}^{n - k} \subseteq \mathbb{R}^n$ (\leandecl{embeddedCube}{108}) satisfies $0 < \mathcal{H}^k(E_{n, k}) < \infty$ and
+
+\begin{equation}\tag{1.10}
+(\mu_{E_{n, k}} \times \mu_{E_{n, k}})\bigl(\{(x, y) \in \mathbb{R}^n \times \mathbb{R}^n : x + y \in E_{n, k}\}\bigr) = \Bigl(\frac{3}{4}\Bigr)^k > 0.
+\end{equation}
+
+\item \textup{(\leandecl{almost\_sure\_nonclosure\_iff}{5112}.)} For every integer $n \ge 0$ and every $s \in \mathbb{R}$, the implication
+
+\begin{equation}\tag{1.11}
+\forall E \subseteq \mathbb{R}^n \text{ Borel},\quad 0 < \mathcal{H}^s(E) < \infty \implies (\mu_E \times \mu_E)\bigl(\{(x, y) : x + y \in E\}\bigr) = 0
+\end{equation}
+
+holds if and only if $s \notin \{0, 1, \ldots, n\}$.
+
+\end{enumerate}
+
+\end{theorem}
+
+Together with Theorem 1.5(1) and the degenerate-dimension propositions in Section 2 ($\mathcal{H}^s(E) \in \{0, \infty\}$ for $s < 0$, and $\mathcal{H}^s(\mathbb{R}^n) = 0$ for $s > n$), the set of real parameters $s$ for which $\mathbb{R}^n$ contains at least one Borel $s$-set is precisely $\{0\}$ when $n = 0$ and $[0, n]$ when $n \ge 1$; within this spectrum, the non-trivial vanishing regime is $(0, n) \setminus \{1, \ldots, n - 1\}$, while every integer dimension $k \in \{0, 1, \ldots, n\}$ admits a compact $k$-set with positive additive return probability $(3/4)^k$.
+
+\subsection{Proof architecture and organization}
+
+The entire proof is built directly from the definition of $\mathcal{H}^s$, Vitali's $5r$-covering lemma, basic orthonormal projections in $\mathbb{R}^n$, Tonelli's theorem, and Haar uniqueness for the integer witness in (1.10); it does not invoke Besicovitch covering, tangent measures, Marstrand's density theorem, Preiss's theorem, or Davies's theorem.
+
+Section 2 disposes of the degenerate ranges $s < 0$ and $s > n$, establishes elementary outer regularity and countable $\triangle$-density for finite Borel measures on second-countable metric spaces, and proves the two-sided spherical upper $s$-density sandwich $2^{-s} \le \Theta^{*s}(A, x) \le 5^s$ together with a measurable uniform finite-scale extraction lemma. Section 3 proves Theorem 1.2 by constructing a localized Frostman measure $\sigma$ on a recentered uniform-density piece $H_0 = H' - h_0$ at a positive-density scale $r$, inductively choosing a quantitatively non-degenerate $(k + 1)$-simplex $v_0, v_1, \ldots, v_{k + 1} \in H_0 \cap \overline{B}(0, r)$, pigeonholing a subcube $Q$ of diameter at most $\gamma_0 r / 4$, and comparing the overlap lower bound $\mathcal{H}^s(A' \cap (A - (p_a + h))) \ge \frac{1}{2}\mathcal{H}^s(A)$ against the $M^{s - (k + 1)}$-suppressed upper bound obtained by applying Tonelli's theorem to an inflated $\gamma_0 r / 8$-cover of $A'$. Section 4 executes the double-$L^1$-separability transfer from $(\mu_1 \times \mu_2)(\{x + y \in E_3\}) > 0$ to a positive-$\mathcal{H}^s$ subset $H \subseteq P_{s, \eta(n, s, s)}(A)$, removing measurability via Borel hulls and passing to $\sigma$-finite triples to prove Theorems 1.1 and 1.3. Section 5 proves the bi-Lipschitz, arithmetic-progression, and $m$-fold invertible linear theorems of Theorem 1.4. Section 6 establishes Theorem 1.5, gives an elementary compactness-and-counting proof of (1.9), computes (1.10), and summarizes exact numerical instances of $\eta(n, s, s)$, $C_{2^{-n/s}}^n$, and $E_{n, k}$ in Tables~\ref{tab:params} and~\ref{tab:cubes}, together with a summary of the Lean~4 formalization in Table~\ref{tab:lean}.
+
+\section{Degenerate Dimensions, Outer Regularity, and Upper \texorpdfstring{$s$}{s}-Density}
+
+\subsection{Degenerate dimensions and translation identities}
+
+We first record the two trivial parameter regimes outside $[0, n]$, which imply that any set $E \subseteq \mathbb{R}^n$ with $0 < \mathcal{H}^s(E) < \infty$ and $s \notin \mathbb{Z}$ necessarily satisfies $n \ge 1$ and $0 < s < n$.
+
+\begin{proposition}[{Degenerate dimensions}]
+
+\textup{(\leandecl{hausdorffMeasure\_eq\_zero\_or\_top\_of\_neg}{130};
+\leandecl{hausdorffMeasure\_univ\_eq\_zero\_of\_gt\_dim}{144}).} Let $n \ge 0$ and $s \in \mathbb{R}$.
+
+\begin{enumerate}
+
+\item If $s < 0$, then for every $E \subseteq \mathbb{R}^n$, either $\mathcal{H}^s(E) = 0$ (when $E = \emptyset$) or $\mathcal{H}^s(E) = \infty$ (when $E \ne \emptyset$).
+
+\item If $s > n$, then $\mathcal{H}^s(\mathbb{R}^n) = 0$.
+
+\end{enumerate}
+
+\end{proposition}
+
+\begin{proof}
+
+Recall the standard dimension-comparison dichotomy for Hausdorff measure: whenever $d_1 < d_2$ and $X \subseteq \mathbb{R}^n$, either $\mathcal{H}^{d_2}(X) = 0$ or $\mathcal{H}^{d_1}(X) = \infty$. For (1), if $x \in E$, applying this dichotomy with $d_1 = s < 0 = d_2$ and $X = \{x\}$ gives $\mathcal{H}^s(\{x\}) = \infty$ since $\mathcal{H}^0(\{x\}) = 1$, whence $\mathcal{H}^s(E) \ge \mathcal{H}^s(\{x\}) = \infty$. For (2), the measure $\mathcal{H}^n$ on $\mathbb{R}^n$ is an additive Haar measure and therefore assigns finite measure to every compact ball $\overline{B}(0, m)$ ($m \in \mathbb{N}$); applying the dichotomy with $d_1 = n < s = d_2$ forces $\mathcal{H}^s(\overline{B}(0, m)) = 0$ for all $m \ge 0$, and countable subadditivity over $\mathbb{R}^n = \bigcup_{m = 0}^\infty \overline{B}(0, m)$ gives $\mathcal{H}^s(\mathbb{R}^n) = 0$ (including when $n = 0$ and $s > 0$).
+
+\end{proof}
+
+Because every translation $x \mapsto x + h$ is a surjective isometry of $\mathbb{R}^n$, one has $\mathcal{H}^s(A + h) = \mathcal{H}^s(A)$ for all $A \subseteq \mathbb{R}^n$, $h \in \mathbb{R}^n$, and $s \in \mathbb{R}$. From the triangle inequality for symmetric differences we obtain two elementary subadditivity estimates for arbitrary subsets $A \subseteq \mathbb{R}^n$ and vectors $h_1, h_2, u, v \in \mathbb{R}^n$:
+
+\begin{equation}\tag{2.1}
+\mathcal{H}^s\bigl((A + (h_1 - h_2)) \triangle A\bigr) = \mathcal{H}^s\bigl((A + h_1) \triangle (A + h_2)\bigr) \le \mathcal{H}^s\bigl((A + h_1) \triangle A\bigr) + \mathcal{H}^s\bigl((A + h_2) \triangle A\bigr),
+\end{equation}
+
+\begin{equation}\tag{2.2}
+\mathcal{H}^s\bigl(A \setminus (A - (u + v))\bigr) \le \mathcal{H}^s\bigl(A \setminus (A - u)\bigr) + \mathcal{H}^s\bigl(A \setminus (A - v)\bigr),
+\end{equation}
+
+since $A \setminus (A - (u + v)) \subseteq (A \setminus (A - u)) \cup ((A \setminus (A - v)) - u)$ and $\mathcal{H}^s(A \setminus (A - u)) = \mathcal{H}^s((A + u) \setminus A)$. Iterating (2.2) yields $\mathcal{H}^s(A \setminus (A - w)) \le L c$ whenever $w$ is a sum of $L$ vectors $u_1, \ldots, u_L$ each satisfying $\mathcal{H}^s(A \setminus (A - u_i)) \le c$.
+
+\subsection{Outer regularity and universal countable \texorpdfstring{$\triangle$}{symmetric-difference}-density}
+
+We record two measure-theoretic lemmas proved directly by Dynkin-class induction.
+
+\begin{lemma}[{Outer regularity and countable $\triangle$-dense family}]
+
+Let $(X, d)$ be a metric space equipped with its Borel $\sigma$-algebra.
+
+\begin{enumerate}
+
+\item For every finite Borel measure $\mu$ on $X$, every subset $S \subseteq X$ (measurable or not), and every $\varepsilon > 0$, there exists an open set $V \supseteq S$ such that $\mu(V) \le \mu(S) + \varepsilon$.
+
+\item If $X$ is second-countable, there exists a single sequence $(R_\ell)_{\ell = 0}^\infty$ of open subsets of $X$ (independent of $\mu$) such that for every finite Borel measure $\mu$ on $X$, every Borel set $S \subseteq X$, and every $\varepsilon > 0$, there exists $\ell \in \mathbb{N}$ with $\mu(S \triangle R_\ell) < \varepsilon$.
+
+\end{enumerate}
+
+\end{lemma}
+
+\begin{proof}
+
+For (1), consider the family $\mathcal{C}$ of Borel sets $T \subseteq X$ such that for every $\delta > 0$ there exist an open set $V \supseteq T$ and a closed set $F \subseteq T$ with $\mu(V \setminus T) < \delta$ and $\mu(T \setminus F) < \delta$. Every open set $U$ belongs to $\mathcal{C}$: taking $V = U$ gives $V \setminus U = \emptyset$, while if $U^{\mathrm{c}} \ne \emptyset$ the closed sets $F_m = \{x \in X : d(x, U^{\mathrm{c}}) \ge (m + 1)^{-1}\} \subseteq U$ satisfy $\bigcap_{m = 0}^\infty (U \setminus F_m) = \emptyset$, so $\mu(U \setminus F_m) \to 0$ since $\mu(X) < \infty$ (and $F = X$ handles $U = X$). Clearly $\mathcal{C}$ is closed under complementation (swapping $V$ and $F$ via $F^{\mathrm{c}} \setminus T^{\mathrm{c}} = T \setminus F$ and $T^{\mathrm{c}} \setminus V^{\mathrm{c}} = V \setminus T$) and under countable unions: given $(T_i)_{i = 0}^\infty$ in $\mathcal{C}$ and $\delta > 0$, selecting $\delta_i > 0$ with $\sum_{i = 0}^\infty \delta_i < \delta$ produces open sets $V_i \supseteq T_i$ with $\mu((\bigcup_i V_i) \setminus (\bigcup_i T_i)) \le \sum_i \mu(V_i \setminus T_i) < \delta$, while choosing $N$ with $\mu((\bigcup_i T_i) \setminus (\bigcup_{i < N} T_i)) < \delta / 2$ and closed $F_i \subseteq T_i$ with $\sum_{i = 0}^\infty \mu(T_i \setminus F_i) < \delta / 2$ yields the closed subset $F = \bigcup_{i < N} F_i$ with $\mu((\bigcup_i T_i) \setminus F) < \delta$. Since the open sets form a $\pi$-system generating the Borel $\sigma$-algebra, $\mathcal{C}$ contains all Borel sets. For an arbitrary set $S \subseteq X$, passing to a Borel hull $T \supseteq S$ with $\mu(T) = \mu(S)$ and picking open $V \supseteq T$ with $\mu(V \setminus T) < \varepsilon$ gives $\mu(V) \le \mu(T) + \mu(V \setminus T) \le \mu(S) + \varepsilon$.
+
+For (2), fix a countable topological basis $\mathcal{B}$ of $X$ and enumerate all finite unions of elements of $\mathcal{B}$ as $(R_\ell)_{\ell = 0}^\infty$. Given a finite Borel measure $\mu$, a Borel set $S \subseteq X$, and $\varepsilon > 0$, apply (1) to choose an open set $V \supseteq S$ with $\mu(V \setminus S) \le \varepsilon / 2$. If $\{B \in \mathcal{B} : B \subseteq V\}$ is empty, then $S = V = \emptyset$ and the empty union suffices; otherwise enumerate $\{B \in \mathcal{B} : B \subseteq V\} = \{B_0, B_1, \ldots\}$ and set $W_N := \bigcup_{j < N} B_j \subseteq V$. Then $W_N \uparrow V$, so $\mu(S \cap W_N) \uparrow \mu(S)$ and for $N$ large enough one has $\mu(S \setminus W_N) < \varepsilon / 2$. Choosing $\ell$ with $R_\ell = W_N$ yields $\mu(S \triangle R_\ell) \le \mu(S \setminus W_N) + \mu(V \setminus S) < \varepsilon$.
+
+\end{proof}
+
+\subsection{Elementary spherical upper \texorpdfstring{$s$}{s}-density sandwich}
+
+For $s > 0$, $A \subseteq \mathbb{R}^n$, and $x \in \mathbb{R}^n$, define the spherical upper $s$-density (\leandecl{upperHausdorffDensity}{57}) by
+
+\begin{equation}\tag{2.3}
+\Theta^{*s}(A, x) := \limsup_{r \downarrow 0} \frac{\mathcal{H}^s\bigl(A \cap \overline{B}(x, r)\bigr)}{(2r)^s} \in [0, \infty],
+\end{equation}
+
+where $\overline{B}(x, r) := \{y \in \mathbb{R}^n : \|y - x\| \le r\}$.
+
+\begin{proposition}[{Spherical upper $s$-density sandwich}]
+
+Let $n \ge 0$, let $s > 0$, and let $A \subseteq \mathbb{R}^n$ be a Borel set with $\mathcal{H}^s(A) < \infty$ \textup{(\leandecl{ae\_upperHausdorffDensity\_mem\_Icc}{982})}. Then for $\mathcal{H}^s$-almost every $x \in A$,
+
+\begin{equation}\tag{2.4}
+2^{-s} \le \Theta^{*s}(A, x) \le 5^s.
+\end{equation}
+
+\end{proposition}
+
+\begin{proof}
+
+\emph{Lower bound.} For each pair of integers $p, m \ge 0$, set $\alpha_p := 1 - (p + 2)^{-1} \in (0, 1)$ and
+
+\[
+L_{p, m} := \Bigl\{ x \in A : \forall r \in \bigl(0, (m + 1)^{-1}\bigr],\ \mathcal{H}^s\bigl(A \cap \overline{B}(x, r)\bigr) \le 2^{-s} \alpha_p (2r)^s = \alpha_p r^s \Bigr\}.
+\]
+
+Every $x \in A$ with $\Theta^{*s}(A, x) < 2^{-s}$ satisfies $\Theta^{*s}(A, x) < 2^{-s}\alpha_p$ for some $p \ge 0$, hence lies in $L_{p, m}$ for some $m \ge 0$. Fix $(p, m)$, put $\delta := (2(m + 1))^{-1} \le (m + 1)^{-1}$, and let $(U_j)_{j = 0}^\infty$ be any countable cover of $L_{p, m}$ with $\mathrm{diam}\,U_j \le \delta$. For each $j$ such that $L_{p, m} \cap U_j \ne \emptyset$, pick $x_j \in L_{p, m} \cap U_j$ and put $d_j := \mathrm{diam}\,U_j \in [0, \delta]$. If $d_j = 0$, then $L_{p, m} \cap U_j = \{x_j\}$ has $\mathcal{H}^s$-measure $0$ because $s > 0$; if $d_j > 0$, then $L_{p, m} \cap U_j \subseteq A \cap \overline{B}(x_j, d_j)$ with $0 < d_j \le (m + 1)^{-1}$, so $\mathcal{H}^s(L_{p, m} \cap U_j) \le \alpha_p d_j^s$. Summing over $j$ and taking the infimum over all $\delta$-covers gives $\mathcal{H}^s(L_{p, m}) \le \alpha_p \mathcal{H}^s_\delta(L_{p, m}) \le \alpha_p \mathcal{H}^s(L_{p, m})$. Since $\mathcal{H}^s(L_{p, m}) \le \mathcal{H}^s(A) < \infty$ and $\alpha_p < 1$, we obtain $\mathcal{H}^s(L_{p, m}) = 0$, and summing over $(p, m) \in \mathbb{N}^2$ proves $\mathcal{H}^s(\{x \in A : \Theta^{*s}(A, x) < 2^{-s}\}) = 0$.
+
+\emph{Upper bound.} Fix any $c > 5$ and set $B_c := \{x \in A : \Theta^{*s}(A, x) > c^s\}$ and $\mu := \mathcal{H}^s\res A$. Because $\mu$ is a finite Borel measure and $B_c \subseteq A$, passing to a Borel hull verifies $\mu(B_c) = \mathcal{H}^s(B_c) < \infty$. Given $\varepsilon > 0$, Lemma 2.2(1) furnishes an open set $V \supseteq B_c$ with $\mu(V) \le \mathcal{H}^s(B_c) + \varepsilon$. Now fix any $\delta_0 \in (0, \infty]$ and choose $\delta \in (0, 1]$ with $\delta \le \delta_0$. Consider the family $\mathcal{T}$ of pairs $(x, r) \in B_c \times (0, \delta / 10]$ such that $\overline{B}(x, r) \subseteq V$ and $\mu(\overline{B}(x, r)) \ge (2 c r)^s$. Because all radii in $\mathcal{T}$ are bounded above by $\delta / 10$ and $5 > 3$, Vitali's $5r$-covering lemma (Mattila \cite[Theorem 2.1]{Mattila1995}) yields a subfamily $\mathcal{U} \subseteq \mathcal{T}$ such that the closed balls $\{\overline{B}(x, r) : (x, r) \in \mathcal{U}\}$ are pairwise disjoint and every $(x', r') \in \mathcal{T}$ admits $(x, r) \in \mathcal{U}$ with $\overline{B}(x', r') \subseteq \overline{B}(x, 5r)$. The open balls $\{B(x, r) : (x, r) \in \mathcal{U}\}$ are nonempty and pairwise disjoint in the second-countable space $\mathbb{R}^n$, so $\mathcal{U}$ is countable. Every $x' \in B_c$ admits arbitrarily small $r' > 0$ with $(x', r') \in \mathcal{T}$, so $B_c \subseteq \bigcup_{(x, r) \in \mathcal{U}} \overline{B}(x, 5r)$, and each enlarged ball has diameter at most $10 r \le \delta \le \delta_0$. Countable additivity of $\mu$ on the pairwise disjoint closed balls in $\mathcal{U}$ gives
+
+\begin{equation}\tag{2.5}
+\begin{aligned}
+\mathcal{H}^s_{\delta_0}(B_c) &\le \sum_{(x, r) \in \mathcal{U}} (10 r)^s = \Bigl(\frac{5}{c}\Bigr)^s \sum_{(x, r) \in \mathcal{U}} (2 c r)^s \\
+&\le \Bigl(\frac{5}{c}\Bigr)^s \mu\Bigl(\bigcup_{(x, r) \in \mathcal{U}} \overline{B}(x, r)\Bigr) \le \Bigl(\frac{5}{c}\Bigr)^s \mu(V) \le \Bigl(\frac{5}{c}\Bigr)^s \bigl(\mathcal{H}^s(B_c) + \varepsilon\bigr).
+\end{aligned}
+\end{equation}
+
+Taking the supremum over $\delta_0 > 0$ and then letting $\varepsilon \downarrow 0$ along $(m + 1)^{-1}$ yields $\mathcal{H}^s(B_c) \le (5 / c)^s \mathcal{H}^s(B_c)$. Since $(5 / c)^s < 1$ and $\mathcal{H}^s(B_c) < \infty$, it follows that $\mathcal{H}^s(B_c) = 0$. Finally, taking $c_m = 5 + (m + 1)^{-1}$ and uniting over $m \in \mathbb{N}$ proves $\mathcal{H}^s(\{x \in A : \Theta^{*s}(A, x) > 5^s\}) = 0$. (Note: if one invokes Besicovitch's covering theorem in place of Vitali's $5r$-covering lemma, the upper constant $5^s$ sharpens to $1$ \cite[Theorem 6.2]{Mattila1995}; the elementary bound $5^s$ avoids Besicovitch entirely and affects only the explicit numerical factor in (1.5).)
+
+\end{proof}
+
+\begin{corollary}[{Uniform finite-scale upper-density extraction}]
+
+Let $n \ge 0$, let $s > 0$, and let $A \subseteq \mathbb{R}^n$ be a Borel set with $0 < \mathcal{H}^s(A) < \infty$. There exist a Borel subset $A' \subseteq A$ and a scale $R_0 > 0$ such that $\mathcal{H}^s(A') \ge \frac{3}{4}\mathcal{H}^s(A)$ and
+
+\begin{equation}\tag{2.6}
+\forall x \in A', \quad \forall r \in (0, R_0], \qquad \mathcal{H}^s\bigl(A \cap \overline{B}(x, r)\bigr) \le 6^s (2r)^s.
+\end{equation}
+
+\end{corollary}
+
+\begin{proof}
+
+For each $m \in \mathbb{N}$, define $G_m := \{x \in A : \forall r \in (0, (m + 1)^{-1}],\ \mathcal{H}^s(A \cap \overline{B}(x, r)) \le 6^s (2r)^s\}$. By monotonicity of $\mathcal{H}^s(A \cap \overline{B}(x, r))$ in $r$ and continuity of $r \mapsto 6^s (2r)^s$, the quantifier over $r \in (0, (m + 1)^{-1}]$ is equivalent to its restriction to the countable set $\mathbb{Q} \cap (0, (m + 1)^{-1}]$. For each fixed $q$, the map $x \mapsto \mathcal{H}^s(A \cap \overline{B}(x, q)) = \int_A \mathbf{1}_{\{\|y - x\| \le q\}}\,d\mathcal{H}^s(y)$ is Borel measurable by Tonelli's theorem on the finite measure $\mathcal{H}^s\res A$. Hence each $G_m$ is Borel measurable, and $G_0 \subseteq G_1 \subseteq \dots \subseteq A$. Every $x \in A \setminus \bigcup_{m = 0}^\infty G_m$ satisfies $\Theta^{*s}(A, x) \ge 6^s > (11 / 2)^s$, so $\mathcal{H}^s(A \setminus \bigcup_{m = 0}^\infty G_m) = 0$ by Proposition 2.3 (more directly, by (2.5) at $c = 11 / 2$). Thus $\mathcal{H}^s(G_m) \uparrow \mathcal{H}^s(A) \in (0, \infty)$, so some $m \in \mathbb{N}$ satisfies $\mathcal{H}^s(G_m) \ge \frac{3}{4}\mathcal{H}^s(A)$; set $A' := G_m$ and $R_0 := (m + 1)^{-1}$.
+
+\end{proof}
+
+\section{Quantitative Approximate-Period Rigidity}
+
+In this section we prove Theorem 1.2. We begin with three elementary geometric lemmas in $\mathbb{R}^n$: extracting a well-separated $(k + 1)$-simplex from a localized Frostman measure when $t > k$, lower-bounding linear combinations of the simplex edges, and pigeonholing a small subcube of large measure.
+
+\subsection{Frostman simplex extraction and lattice separation}
+
+\begin{lemma}[{Subspace avoidance and $(k + 1)$-simplex extraction}]
+
+Let $n \ge 1$, $k \ge 0$, $t > 0$, $r > 0$, $c_0 > 0$, and $\varepsilon_0 \in (0, 1/5]$ satisfy
+
+\begin{equation}\tag{3.1}
+2^t c_0 (3\sqrt{n})^k \varepsilon_0^{t - k} \le \frac{1}{2}.
+\end{equation}
+
+Let $\sigma$ be a Borel measure on $\mathbb{R}^n$ and $S \subseteq \overline{B}(0, r)$ a subset with $\sigma(S) = 1$ such that $\sigma(\overline{B}(z, \rho)) \le c_0 (\rho / r)^t$ for all $z \in \mathbb{R}^n$ and all $\rho \in (0, r / 2]$. Then there exist $v_0, v_1, \ldots, v_{k + 1} \in S$ such that, setting $e_j := v_j - v_0$ for $1 \le j \le k + 1$, one has $\|e_j\| \le 2r$ and
+
+\begin{equation}\tag{3.2}
+\inf\bigl\{ \|e_j - w\| : w \in \mathrm{span}_{\mathbb{R}}\{e_1, \ldots, e_{j - 1}\} \bigr\} \ge \varepsilon_0 r \qquad (1 \le j \le k + 1).
+\end{equation}
+
+\end{lemma}
+
+\begin{proof}
+
+Since $\sigma(S) = 1$, we may fix $v_0 \in S$. By induction on $m \in \{0, 1, \ldots, k + 1\}$, it suffices to show that for any linear subspace $W \subseteq \mathbb{R}^n$ of dimension $d := \dim_{\mathbb{R}} W \le k$, there exists $v \in S$ such that $\|v - v_0 - w\| \ge \varepsilon_0 r$ for all $w \in W$ (at step $m \to m + 1$ with $m \le k$, take $W = \mathrm{span}_{\mathbb{R}}\{e_1, \ldots, e_m\}$, which has dimension at most $m \le k$).
+
+Fix an orthonormal basis $(b_1, \ldots, b_d)$ of $W$, noting $d \le \dim_{\mathbb{R}} \mathbb{R}^n = n$, and set $L := \lceil 2\sqrt{n} / \varepsilon_0 \rceil \ge 1$. Since $\sqrt{n} \ge 1$ and $\varepsilon_0 \le 1/5 < 1$, we have $1 \le \sqrt{n} / \varepsilon_0$, and hence $L \le 2\sqrt{n}/\varepsilon_0 + 1 \le 3\sqrt{n}/\varepsilon_0$. For each grid index $\alpha = (\alpha_1, \ldots, \alpha_d) \in \{0, \ldots, L - 1\}^d$, define the center
+
+\[
+z_\alpha := v_0 + \sum_{i = 1}^d \Bigl(-2r + (2\alpha_i + 1)\frac{2r}{L}\Bigr) b_i \in \mathbb{R}^n.
+\]
+
+Suppose $z \in S$ belongs to the bad set $S_{\mathrm{bad}} := \{z \in S : \exists w \in W,\ \|z - v_0 - w\| < \varepsilon_0 r\}$, and let $p_W(z - v_0) \in W$ be the orthogonal projection of $z - v_0$ onto $W$. Since $z, v_0 \in \overline{B}(0, r)$, we have $\|p_W(z - v_0)\| \le \|z - v_0\| \le 2r$, and by Pythagoras's identity $\|z - v_0 - p_W(z - v_0)\| \le \|z - v_0 - w\| < \varepsilon_0 r$. Each coordinate $\xi_i := \langle b_i, p_W(z - v_0) \rangle$ obeys $|\xi_i| \le \|p_W(z - v_0)\| \le 2r$, so partitioning $[-2r, 2r]$ into $L$ subintervals of length $4r / L$ yields $\alpha \in \{0, \ldots, L - 1\}^d$ with $|\xi_i - (-2r + (2\alpha_i + 1)(2r / L))| \le 2r / L$ for every $i$. By Parseval's identity and $2r / L \le \varepsilon_0 r / \sqrt{n}$,
+
+\[
+\bigl\|p_W(z - v_0) - (z_\alpha - v_0)\bigr\|^2 \le d\Bigl(\frac{2r}{L}\Bigr)^2 \le n\Bigl(\frac{\varepsilon_0 r}{\sqrt{n}}\Bigr)^2 = (\varepsilon_0 r)^2,
+\]
+
+so $\|z - z_\alpha\| \le \|z - v_0 - p_W(z - v_0)\| + \|p_W(z - v_0) - (z_\alpha - v_0)\| \le 2\varepsilon_0 r$. Thus $S_{\mathrm{bad}} \subseteq \bigcup_\alpha \overline{B}(z_\alpha, 2\varepsilon_0 r)$. Since $0 < 2\varepsilon_0 r \le \frac{2}{5} r < \frac{1}{2} r$, applying the Frostman bound to each of the $L^d$ balls and using $L^d \le L^k \le (3\sqrt{n})^k \varepsilon_0^{-k}$ together with (3.1) yields
+
+\[
+\sigma(S_{\mathrm{bad}}) \le L^d \cdot c_0 (2\varepsilon_0)^t \le 2^t c_0 (3\sqrt{n})^k \varepsilon_0^{t - k} \le \frac{1}{2} < 1 = \sigma(S).
+\]
+
+Hence $S \setminus S_{\mathrm{bad}}$ is nonempty, and any $v \in S \setminus S_{\mathrm{bad}}$ obeys $\|v - v_0 - w\| \ge \varepsilon_0 r$ for all $w \in W$, while $\|v - v_0\| \le \|v\| + \|v_0\| \le 2r$.
+
+\end{proof}
+
+\begin{lemma}[{Quantitative linear-independence bound}]
+
+Let $r > 0$, $\varepsilon_0 > 0$, and $e_1, \ldots, e_{k + 1} \in \mathbb{R}^n$ satisfy $\|e_j\| \le 2r$ and (3.2) for all $1 \le j \le k + 1$. Set $\gamma_0 := \varepsilon_0 (1 + 2 / \varepsilon_0)^{-k}$. Then for all real scalars $c_1, \ldots, c_{k + 1} \in \mathbb{R}$ and every index $i \in \{1, \ldots, k + 1\}$,
+
+\begin{equation}\tag{3.3}
+\Bigl\|\sum_{j = 1}^{k + 1} c_j e_j\Bigr\| \ge \gamma_0 r |c_i|.
+\end{equation}
+
+\end{lemma}
+
+\begin{proof}
+
+Set $\beta_q := \varepsilon_0 (1 + 2 / \varepsilon_0)^{-q}$ for $q \in \mathbb{N}$, so $\beta_0 = \varepsilon_0$ and $\beta_q = (1 + 2 / \varepsilon_0)\beta_{q + 1}$. We prove by induction on $m \in \{1, \ldots, k + 1\}$ that $\|\sum_{j = 1}^m c_j e_j\| \ge \beta_{m - 1} r |c_i|$ for all $1 \le i \le m$. Write $S_m = S_{m - 1} + c_m e_m$ with $S_{m - 1} := \sum_{j = 1}^{m - 1} c_j e_j \in \mathrm{span}_{\mathbb{R}}\{e_1, \ldots, e_{m - 1}\}$. First, $\varepsilon_0 r |c_m| \le \|S_m\|$: this is trivial if $c_m = 0$, while if $c_m \ne 0$ then (3.2) applied to $w = -c_m^{-1} S_{m - 1}$ gives $\varepsilon_0 r \le \|e_m + c_m^{-1} S_{m - 1}\| = |c_m|^{-1}\|S_m\|$. Since $\beta_{m - 1} \le \varepsilon_0$, this settles $i = m$ (including the base case $m = 1$). Now suppose $m \ge 2$ and $1 \le i \le m - 1$. If $\varepsilon_0 |c_m| \ge \beta_{m - 1} |c_i|$, then $\|S_m\| \ge \varepsilon_0 r |c_m| \ge \beta_{m - 1} r |c_i|$. Otherwise $|c_m| \le (\beta_{m - 1} / \varepsilon_0)|c_i|$, and combining the induction hypothesis $\|S_{m - 1}\| \ge \beta_{m - 2} r |c_i|$ with $\|e_m\| \le 2r$ gives
+
+\[
+\|S_m\| \ge \|S_{m - 1}\| - |c_m|\,\|e_m\| \ge \Bigl(\beta_{m - 2} - \frac{2}{\varepsilon_0}\beta_{m - 1}\Bigr) r |c_i| = \beta_{m - 1} r |c_i|,
+\]
+
+since $\beta_{m - 2} = (1 + 2 / \varepsilon_0)\beta_{m - 1}$. Setting $m = k + 1$ yields (3.3).
+
+\end{proof}
+
+\begin{lemma}[{Subcube pigeonhole}]
+
+Let $n \ge 0$, $r > 0$, and $N \ge 1$, and let $\sigma$ be a Borel measure on $\mathbb{R}^n$ with $\sigma(\overline{B}(0, r)) = 1$. There exists a closed subset $Q \subseteq \mathbb{R}^n$ with $\sigma(Q) \ge N^{-n}$ and $\mathrm{diam}\,Q \le 2\sqrt{n}\,r / N$.
+
+\end{lemma}
+
+\begin{proof}
+
+With step size $\tau := 2r / N$, the $N^n$ closed boxes $Q_\alpha = \prod_{i = 0}^{n - 1} [-r + \alpha_i \tau, -r + (\alpha_i + 1)\tau]$ ($\alpha \in \{0, \ldots, N - 1\}^n$) cover $[-r, r]^n \supseteq \overline{B}(0, r)$ and each has Euclidean diameter at most $\sqrt{n}\,\tau = 2\sqrt{n}\,r / N$. By finite subadditivity, $1 = \sigma(\overline{B}(0, r)) \le \sum_\alpha \sigma(Q_\alpha)$, so at least one box satisfies $\sigma(Q_\alpha) \ge N^{-n}$.
+
+\end{proof}
+
+\subsection{Proof of Theorem 1.2}
+
+\begin{proof}[Proof of Theorem 1.2]
+
+We first prove the core case in which $H \subseteq P_{s, \eta(n, s, t)}(A)$ is Borel with $\mathcal{H}^t(H) < \infty$. Assume for contradiction that $0 < \mathcal{H}^t(H) < \infty$. Put $k := \lfloor s \rfloor$. Since $0 < s < n$ and $s \notin \mathbb{Z}$, we have $k \in \mathbb{N}$, $k < s < k + 1$, and $k + 1 \le n$; since $t \ge s$, we also have $t > 0$, $t - k \ge s - k > 0$, and $(k + 1) - s > 0$. Let $c_0, \varepsilon_0, \gamma_0, N_{\mathrm{grid}}, K, M, \eta$ be given by (1.5), and set $P := N_{\mathrm{grid}}^n \ge 1$. Direct verification from (1.5) gives:
+
+\begin{itemize}
+
+\item $0 < \gamma_0 \le \varepsilon_0 \le 1/5$ and $2^t c_0 (3\sqrt{n})^k \varepsilon_0^{t - k} \le 1/2$ (because $t - k > 0$);
+
+\item $2\sqrt{n} / N_{\mathrm{grid}} \le \gamma_0 / 4$;
+
+\item $K M^{s - (k + 1)} < 1/2$ (because $(k + 1) - s > 0$ and $M > (2K)^{1/(k + 1 - s)}$);
+
+\item $2 n M \eta = 1/4$.
+
+\end{itemize}
+
+\emph{Step 1 (Uniform density reduction and recentering).} Apply Corollary 2.4 to $(A, s)$ and $(H, t)$ to obtain Borel subsets $A' \subseteq A$ and $H' \subseteq H$ and positive radii $R_0, R_1 > 0$ such that $\mathcal{H}^s(A') \ge \frac{3}{4}\mathcal{H}^s(A)$, $\mathcal{H}^t(H') \ge \frac{3}{4}\mathcal{H}^t(H) > 0$, $\mathcal{H}^s(A \cap \overline{B}(x, \rho)) \le 6^s (2\rho)^s$ for all $x \in A'$ and $\rho \in (0, R_0]$, and $\mathcal{H}^t(H \cap \overline{B}(h, \rho)) \le 6^t (2\rho)^t$ for all $h \in H'$ and $\rho \in (0, R_1]$. By Proposition 2.3 applied to $H'$, select $h_0 \in H'$ with $\Theta^{*t}(H', h_0) \ge 2^{-t}$, and set $H_0 := H' - h_0$. Then $H_0$ is Borel with $\mathcal{H}^t(H_0) = \mathcal{H}^t(H') \in (0, \infty)$, every $u = h - h_0 \in H_0$ satisfies $\mathcal{H}^s(A \setminus (A - u)) = \mathcal{H}^s((A + u) \setminus A) \le 2\eta\,\mathcal{H}^s(A)$ by (2.1) and $H' \subseteq P_{s, \eta}(A)$, and every $u \in H_0$ and $\rho \in (0, R_1]$ satisfy $\mathcal{H}^t(H_0 \cap \overline{B}(u, \rho)) \le \mathcal{H}^t(H \cap \overline{B}(u + h_0, \rho)) \le 6^t (2\rho)^t$. Since $\Theta^{*t}(H', h_0) \ge 2^{-t} > \frac{1}{2} \cdot 2^{-t}$, there exists a radius
+
+\begin{equation}\tag{3.4}
+0 < r < \min\Bigl(\frac{R_0}{(n + 1) M},\ R_1\Bigr) \qquad \text{with} \qquad \mathcal{H}^t\bigl(H_0 \cap \overline{B}(0, r)\bigr) \ge \frac{1}{2} r^t.
+\end{equation}
+
+\emph{Step 2 (Localized Frostman measure on $S = H_0 \cap \overline{B}(0, r)$).} Set $S := H_0 \cap \overline{B}(0, r)$ and $\sigma := \mathcal{H}^t(S)^{-1}(\mathcal{H}^t\res S)$, so $\sigma(S) = \sigma(\overline{B}(0, r)) = 1$. For any $z \in \mathbb{R}^n$ and $\rho \in (0, r / 2]$, if $\overline{B}(z, \rho) \cap S = \emptyset$ then $\sigma(\overline{B}(z, \rho)) = 0$; otherwise pick $u \in \overline{B}(z, \rho) \cap S$, so $\overline{B}(z, \rho) \cap S \subseteq H_0 \cap \overline{B}(u, 2\rho)$ with $0 < 2\rho \le r \le R_1$, and (3.4) gives
+
+\begin{equation}\tag{3.5}
+\sigma\bigl(\overline{B}(z, \rho)\bigr) \le \frac{6^t (4\rho)^t}{\frac{1}{2} r^t} = 2 \cdot 24^t \Bigl(\frac{\rho}{r}\Bigr)^t = c_0 \Bigl(\frac{\rho}{r}\Bigr)^t.
+\end{equation}
+
+\emph{Step 3 (Simplex grid and localized subcube measure).} By Lemmas 3.1 and 3.2, choose $v_0, v_1, \ldots, v_{k + 1} \in S$ whose edges $e_j = v_j - v_0$ satisfy (3.3). By Lemma 3.3 with $N = N_{\mathrm{grid}}$, choose a Borel set $Q \subseteq \mathbb{R}^n$ with $\sigma(Q) \ge P^{-1}$ and $\mathrm{diam}\,Q \le 2\sqrt{n}\,r / N_{\mathrm{grid}} \le \gamma_0 r / 4$, and define the conditioned probability measure $\sigma_Q := \sigma(Q)^{-1}(\sigma\res Q)$, which satisfies $\sigma_Q(S^{\mathrm{c}}) = 0$. For each tuple $a = (a_1, \ldots, a_{k + 1}) \in \{0, \ldots, M - 1\}^{k + 1}$, noting $\sum_{j = 1}^{k + 1} a_j \le (k + 1)(M - 1)$, define
+
+\begin{equation}\tag{3.6}
+p_a := \Bigl((k + 1)(M - 1) - \sum_{j = 1}^{k + 1} a_j\Bigr) v_0 + \sum_{j = 1}^{k + 1} a_j v_j = (k + 1)(M - 1) v_0 + \sum_{j = 1}^{k + 1} a_j e_j.
+\end{equation}
+
+These $M^{k + 1}$ shifts enjoy three key properties:
+
+\begin{enumerate}
+
+\item \emph{Mutual separation:} if $a \ne a'$ in $\{0, \ldots, M - 1\}^{k + 1}$, choosing $i$ with $|a_i - a'_i| \ge 1$ and applying (3.3) to $p_a - p_{a'} = \sum_{j = 1}^{k + 1} (a_j - a'_j) e_j$ yields $\|p_a - p_{a'}\| \ge \gamma_0 r$.
+
+\item \emph{Norm control:} for every $h \in S$, the vector $p_a + h$ is a sum of $(k + 1)(M - 1) + 1 \le n(M - 1) + n = n M$ elements of $S \subseteq \overline{B}(0, r)$, so $\|p_a + h\| \le n M r$.
+
+\item \emph{Uniform overlap with $A'$:} for every $h \in S$, iterated subadditivity (2.2) gives $\mathcal{H}^s(A \setminus (A - (p_a + h))) \le n M \cdot 2\eta\,\mathcal{H}^s(A) = \frac{1}{4}\mathcal{H}^s(A)$, and therefore
+
+\begin{equation}\tag{3.7}
+\mathcal{H}^s\bigl(A' \cap (A - (p_a + h))\bigr) \ge \mathcal{H}^s(A') - \mathcal{H}^s\bigl(A \setminus (A - (p_a + h))\bigr) \ge \frac{1}{2}\mathcal{H}^s(A).
+\end{equation}
+
+\end{enumerate}
+
+\emph{Step 4 (Single-ball Tonelli estimate).} Fix any $x \in A'$ and any $\rho_0 \in (0, \gamma_0 r / 8]$, and put $R_{\mathrm{big}} := (n + 1) M r \le R_0$ and $\mu_x := \mathcal{H}^s\res (A \cap \overline{B}(x, R_{\mathrm{big}}))$, so $\mu_x(\mathbb{R}^n) \le 6^s (2 R_{\mathrm{big}})^s < \infty$. For $\sigma_Q$-almost every $h$ (namely every $h \in S$) and every $a$, translation by $p_a + h$ maps $(A - (p_a + h)) \cap \overline{B}(x, \rho_0)$ into $(A \cap \overline{B}(x, R_{\mathrm{big}})) \cap \overline{B}(x + p_a + h, \rho_0)$ because $\rho_0 + n M r \le r + n M r \le (n + 1) M r$. By Tonelli's theorem on $\sigma_Q \times \mu_x$,
+
+\begin{equation}\tag{3.8}
+\sum_a \int_{\mathbb{R}^n} \mathcal{H}^s\bigl((A - (p_a + h)) \cap \overline{B}(x, \rho_0)\bigr)\,d\sigma_Q(h) \le \int_{\mathbb{R}^n} \Bigl(\sum_a \sigma_Q\bigl(\overline{B}(z - x - p_a, \rho_0)\bigr)\Bigr)\,d\mu_x(z).
+\end{equation}
+
+For each fixed $z \in \mathbb{R}^n$, at most one index $a \in \{0, \ldots, M - 1\}^{k + 1}$ can satisfy $\overline{B}(z - x - p_a, \rho_0) \cap Q \ne \emptyset$: if $h_1 \in \overline{B}(z - x - p_a, \rho_0) \cap Q$ and $h_0 \in \overline{B}(z - x - p_{a_0}, \rho_0) \cap Q$, then $\|p_a - p_{a_0}\| \le \|h_1 - (z - x - p_a)\| + \|h_0 - (z - x - p_{a_0})\| + \|h_0 - h_1\| \le 2\rho_0 + \gamma_0 r / 4 \le \gamma_0 r / 2 < \gamma_0 r$, forcing $a = a_0$. For that single index (if it exists), since $\sigma(Q)^{-1} \le P$, $\rho_0 \le \gamma_0 r / 8 < r / 2$, $\rho_0 / r < 1$, and $t \ge s$, (3.5) gives
+
+\[
+\sigma_Q\bigl(\overline{B}(z - x - p_{a_0}, \rho_0)\bigr) \le P\,\sigma\bigl(\overline{B}(z - x - p_{a_0}, \rho_0)\bigr) \le P c_0 \Bigl(\frac{\rho_0}{r}\Bigr)^t \le P c_0 \Bigl(\frac{\rho_0}{r}\Bigr)^s.
+\]
+
+Inserting this pointwise bound into (3.8) and cancelling $r^{-s}$ against $r^s$ yields
+
+\begin{equation}\tag{3.9}
+\begin{aligned} \sum_a \int_{\mathbb{R}^n} \mathcal{H}^s\bigl((A - (p_a + h)) \cap \overline{B}(x, \rho_0)\bigr)\,d\sigma_Q(h) &\le P c_0 \Bigl(\frac{\rho_0}{r}\Bigr)^s \cdot 6^s \bigl(2(n + 1) M r\bigr)^s \\ &= M^{k + 1} \cdot 6^s (n + 1)^s P c_0 M^{s - (k + 1)} (2\rho_0)^s. \end{aligned}
+\end{equation}
+
+\emph{Step 5 (Summation over an inflated fine cover of $A'$).} Set $\rho_{\max} := \gamma_0 r / 8 > 0$. Since $\mathcal{H}^s_{\rho_{\max}}(A') \le \mathcal{H}^s(A') \le \mathcal{H}^s(A) < \frac{3}{2}\mathcal{H}^s(A)$, choose a countable cover $A' \subseteq \bigcup_{j = 0}^\infty U_j$ with $d_j := \mathrm{diam}\,U_j \le \rho_{\max}$ and $\sum_{j = 0}^\infty d_j^s < \frac{3}{2}\mathcal{H}^s(A)$. Inflate each radius slightly to ensure strict positivity while staying in $(0, \rho_{\max}]$:
+
+\[
+\rho_j := \max\Bigl(d_j,\ \min\Bigl(\rho_{\max},\ \frac{1}{2}\bigl(2^{-(j + 2)}\mathcal{H}^s(A)\bigr)^{1/s}\Bigr)\Bigr) \in (0, \rho_{\max}].
+\]
+
+Then $(2\rho_j)^s \le 2^s d_j^s + 2^{-(j + 2)}\mathcal{H}^s(A)$ for all $j \ge 0$, so summing over $j$ and using $1 \le 2^s$ gives $\sum_{j = 0}^\infty (2\rho_j)^s \le (\frac{3}{2} \cdot 2^s + \frac{1}{2})\mathcal{H}^s(A) \le 2 \cdot 2^s \mathcal{H}^s(A)$. For each $j$ with $A' \cap U_j \ne \emptyset$, pick $x_j \in A' \cap U_j$, so $A' \cap (A - (p_a + h)) \cap U_j \subseteq (A - (p_a + h)) \cap \overline{B}(x_j, \rho_j)$; set $f_j(a, h) := \mathcal{H}^s((A - (p_a + h)) \cap \overline{B}(x_j, \rho_j))$ (and $f_j(a, h) := 0$ when $A' \cap U_j = \emptyset$), which is Borel measurable in $h$. Combining (3.7), countable subadditivity, monotone convergence, and (3.9) gives
+
+\begin{equation}\tag{3.10}
+\begin{aligned} M^{k + 1} \cdot \frac{1}{2}\mathcal{H}^s(A) &\le \sum_a \int_{\mathbb{R}^n} \sum_{j = 0}^\infty f_j(a, h)\,d\sigma_Q(h) = \sum_{j = 0}^\infty \sum_a \int_{\mathbb{R}^n} f_j(a, h)\,d\sigma_Q(h) \\ &\le M^{k + 1} \cdot 6^s (n + 1)^s P c_0 M^{s - (k + 1)} \sum_{j = 0}^\infty (2\rho_j)^s \\ &\le M^{k + 1} \cdot K M^{s - (k + 1)} \mathcal{H}^s(A), \end{aligned}
+\end{equation}
+
+since $6^s \cdot 2 \cdot 2^s = 2 \cdot 12^s$. Dividing by $M^{k + 1}\mathcal{H}^s(A) \in (0, \infty)$ yields $\frac{1}{2} \le K M^{s - (k + 1)} < \frac{1}{2}$, a contradiction. Thus $\mathcal{H}^t(H) = 0$.
+
+\emph{Step 6 (Extension to arbitrary $\sigma$-finite-$\mathcal{H}^t$ sets and exact symmetries).} Note that $P_{s, \eta}(A)$ is Borel measurable because $\mathcal{H}^s((A + h) \triangle A) = \mathcal{H}^s(\{x \in A : x + h \notin A\}) + \mathcal{H}^s(\{x \in A : x - h \notin A\})$ is a sum of two Tonelli slice integrals against the finite Borel measure $\mathcal{H}^s\res A$. If $H \subseteq P_{s, \eta}(A)$ is covered by sets $(F_i)_{i = 0}^\infty$ with $\mathcal{H}^t(F_i) < \infty$, let $\widetilde{F}_i \supseteq F_i$ be a Borel hull with $\mathcal{H}^t(\widetilde{F}_i) = \mathcal{H}^t(F_i) < \infty$; then each $H_i := \widetilde{F}_i \cap P_{s, \eta}(A)$ is a Borel subset of $P_{s, \eta}(A)$ with $\mathcal{H}^t(H_i) < \infty$, so $\mathcal{H}^t(H_i) = 0$ by the finite Borel case, and $H \subseteq \bigcup_{i = 0}^\infty H_i$ implies $\mathcal{H}^t(H) = 0$. Finally, for the exact symmetry statement, the hypotheses $s \notin \mathbb{Z}$ and $0 < \mathcal{H}^s(A) < \infty$ force $n \ge 1$ and $0 < s < n$ by Proposition 2.1, and $\mathrm{Sym}_s(A) \subseteq P_{s, \eta(n, s, t)}(A)$ because $\eta(n, s, t)\,\mathcal{H}^s(A) > 0$.
+
+\end{proof}
+
+\section{Double-\texorpdfstring{$L^1$}{L1}-Separability Transfer and Resolution of MathOverflow 516828}
+
+We now deduce Theorems 1.3 and 1.1 from Theorem 1.2. The key bridge converts a positive product-measure interaction into a positive-$\mathcal{H}^s$ set of $\eta$-approximate translation periods without assuming any continuity of translation or any finiteness of $\mathcal{H}^s(E_1 + E_2)$.
+
+\begin{proof}[Proof of Theorem 1.3 and Theorem 1.1]
+
+We first prove (1.6) assuming that $E_1, E_2, E_3 \subseteq \mathbb{R}^n$ are Borel sets with $\mathcal{H}^s(E_i) < \infty$. Set $\mu_i := \mathcal{H}^s\res E_i$ and $\mathcal{S} := \{(x, y) \in \mathbb{R}^n \times \mathbb{R}^n : x + y \in E_3\}$ (Borel). If $\mathcal{H}^s(E_1) = 0$ or $\mathcal{H}^s(E_2) = 0$, then $\mu_1 \times \mu_2 = 0$; if $\mathcal{H}^s(E_3) = 0$, then for every $x \in \mathbb{R}^n$ one has $\mu_2(\{y : x + y \in E_3\}) \le \mathcal{H}^s(E_3 - x) = \mathcal{H}^s(E_3) = 0$, so $(\mu_1 \times \mu_2)(\mathcal{S}) = 0$ by Tonelli's theorem. Assume therefore that $0 < \mathcal{H}^s(E_i) < \infty$ for $i = 1, 2, 3$ and, for contradiction, that $(\mu_1 \times \mu_2)(\mathcal{S}) > 0$. By Proposition 2.1 and $s \notin \mathbb{Z}$, we have $n \ge 1$ and $0 < s < n$.
+
+For each $y \in \mathbb{R}^n$, set $A_y := (E_1 + y) \cap E_3$ (Borel), and observe by translation invariance that $\mu_1(\{x : x + y \in E_3\}) = \mathcal{H}^s(\{x \in E_1 : x + y \in E_3\}) = \mathcal{H}^s(A_y)$. Since $(\mu_1 \times \mu_2)(\mathcal{S}) = \int_{E_2} \mathcal{H}^s(A_y)\,d\mathcal{H}^s(y) > 0$, the set $\{y \in E_2 : \mathcal{H}^s(A_y) > 0\} = \bigcup_{m = 0}^\infty F_m$, where $F_m := \{y \in E_2 : \mathcal{H}^s(A_y) \ge (m + 1)^{-1}\}$, has positive $\mathcal{H}^s$-measure. Fix $m \in \mathbb{N}$ with $\mathcal{H}^s(F_m) > 0$.
+
+Put $\eta := \eta(n, s, s) \in (0, 1)$ from (1.5) and $\varepsilon := \eta / (3(m + 1)) > 0$, and let $(R_\ell)_{\ell = 0}^\infty$ be the countable $\triangle$-dense family of open sets in $\mathbb{R}^n$ provided by Lemma 2.2(2). Because $\mu_3$ is a finite Borel measure, the sets $Q_{1, \ell} := \{y \in F_m : \mu_3(A_y \triangle R_\ell) < \varepsilon / 2\}$ cover $F_m$, so countable subadditivity yields an index $\ell_1 \in \mathbb{N}$ with $\mathcal{H}^s(Q_{1, \ell_1}) > 0$. Pick $y_* \in Q_{1, \ell_1}$ and set $A := A_{y_*} \subseteq E_3$. Then $A$ is Borel and satisfies $(m + 1)^{-1} \le \mathcal{H}^s(A) \le \mathcal{H}^s(E_3) < \infty$. For every $y \in Q_{1, \ell_1}$, translation by $y$ maps $(A - y) \setminus E_1$ bijectively onto $A \setminus A_y \subseteq E_3$, whence
+
+\begin{equation}\tag{4.1}
+\mathcal{H}^s\bigl((A - y) \setminus E_1\bigr) = \mathcal{H}^s(A \setminus A_y) = \mu_3(A \setminus A_y) \le \mu_3(A \triangle R_{\ell_1}) + \mu_3(A_y \triangle R_{\ell_1}) < \varepsilon.
+\end{equation}
+
+Next, for each $y \in \mathbb{R}^n$, form the Borel set $C_y := (A - y) \cap E_1 \subseteq E_1$. Because $\mu_1$ is a finite Borel measure, the sets $Q_{2, j} := \{y \in Q_{1, \ell_1} : \mu_1(C_y \triangle R_j) < \varepsilon / 2\}$ cover $Q_{1, \ell_1}$, so there exists $j_1 \in \mathbb{N}$ with $\mathcal{H}^s(Q_{2, j_1}) > 0$. Fix $y_0 \in Q_{2, j_1}$ and define $H := \{y_0 - y : y \in Q_{2, j_1}\}$. Because $y \mapsto y_0 - y$ is an isometry, $0 < \mathcal{H}^s(H) = \mathcal{H}^s(Q_{2, j_1}) \le \mathcal{H}^s(E_2) < \infty$, so $H$ is $\sigma$-finite for $\mathcal{H}^s$. For every $h = y_0 - y \in H$ (with $y \in Q_{2, j_1} \subseteq Q_{1, \ell_1}$), shifting by $-y_0$ and decomposing $(A - y) \triangle (A - y_0)$ according to membership in $E_1$ yields, via (4.1),
+
+\begin{equation}\tag{4.2}
+\begin{aligned} \mathcal{H}^s\bigl((A + h) \triangle A\bigr) &= \mathcal{H}^s\bigl((A - y) \triangle (A - y_0)\bigr) \\ &\le \mathcal{H}^s\bigl((A - y) \setminus E_1\bigr) + \mu_1(C_y \triangle C_{y_0}) + \mathcal{H}^s\bigl((A - y_0) \setminus E_1\bigr) \\ &< \varepsilon + \Bigl(\frac{\varepsilon}{2} + \frac{\varepsilon}{2}\Bigr) + \varepsilon = 3\varepsilon = \frac{\eta}{m + 1} \le \eta\,\mathcal{H}^s(A). \end{aligned}
+\end{equation}
+
+Hence $H \subseteq P_{s, \eta}(A)$, so Theorem 1.2 gives $\mathcal{H}^s(H) = 0$, contradicting $\mathcal{H}^s(H) > 0$. This proves (1.6) for finite-measure Borel triples.
+
+To prove Theorem 1.3(1) for arbitrary $\sigma$-finite-$\mathcal{H}^s$ triples $E_1, E_2, E_3 \subseteq \mathbb{R}^n$, choose coverings $E_1 \subseteq \bigcup_i F_{1, i}$, $E_2 \subseteq \bigcup_j F_{2, j}$, $E_3 \subseteq \bigcup_\ell F_{3, \ell}$ with $\mathcal{H}^s(F_{a, r}) < \infty$, and pass to Borel hulls $B_{a, r} \supseteq F_{a, r}$ with $\mathcal{H}^s(B_{a, r}) = \mathcal{H}^s(F_{a, r}) < \infty$. First, each $\mathcal{H}^s\res E_a$ is a $\sigma$-finite Borel measure, witnessed by the sequence $B_{a, r} \cup (\bigcup_q B_{a, q})^{\mathrm{c}}$ since $(\mathcal{H}^s\res E_a)((\bigcup_q B_{a, q})^{\mathrm{c}}) = 0$. Next, $\{(x, y) : x + y \in E_3\}$ is covered by $((\bigcup_i B_{1, i})^{\mathrm{c}} \times \mathbb{R}^n) \cup (\mathbb{R}^n \times (\bigcup_j B_{2, j})^{\mathrm{c}})$ together with the countably many sets $(B_{1, i} \times B_{2, j}) \cap \{(x, y) : x + y \in B_{3, \ell}\}$. The first two rectangles have $((\mathcal{H}^s\res E_1) \times (\mathcal{H}^s\res E_2))$-measure $0$, and on each $(B_{1, i} \times B_{2, j})$-piece the restricted product measure is bounded above by $(\mathcal{H}^s\res B_{1, i}) \times (\mathcal{H}^s\res B_{2, j})$, which assigns measure $0$ to $\{(x, y) : x + y \in B_{3, \ell}\}$ by the finite Borel case. Countable subadditivity gives (1.6).
+
+For Theorem 1.3(2), applying (1.6) to $(B_{1, i}, E_2, B_{3, \ell})$ and invoking Tonelli's theorem shows that for each pair $(i, \ell) \in \mathbb{N}^2$, $\mathcal{H}^s((B_{1, i} + y) \cap B_{3, \ell}) = 0$ for $(\mathcal{H}^s\res E_2)$-almost every $y$; intersecting these countably many full-measure sets and using $(E_1 + y) \cap E_3 \subseteq \bigcup_{i, \ell} ((B_{1, i} + y) \cap B_{3, \ell})$ gives $\mathcal{H}^s((E_1 + y) \cap E_3) = 0$ for $(\mathcal{H}^s\res E_2)$-almost every $y$.
+
+For Theorem 1.3(3), the Borel set $B_3 := \bigcup_{\ell = 0}^\infty B_{3, \ell} \supseteq E_3$ is $\sigma$-finite for $\mathcal{H}^s$, satisfies $((\mathcal{H}^s\res E_1) * (\mathcal{H}^s\res E_2))(B_3) = ((\mathcal{H}^s\res E_1) \times (\mathcal{H}^s\res E_2))(\{x + y \in B_3\}) = 0$ by (1.6), and satisfies $(\mathcal{H}^s\res E_3)(B_3^{\mathrm{c}}) = \mathcal{H}^s(B_3^{\mathrm{c}} \cap E_3) = 0$, certifying mutual singularity.
+
+For Theorem 1.3(4), write $S \subseteq \bigcup_{i = 0}^\infty F_i$ with $\mathcal{H}^s(F_i) < \infty$ and put $S_i := S \cap F_i$ and $\nu_i := \mathcal{H}^s\res S_i$ (a finite Borel measure). By (1.6), $(\nu_i \times \nu_i)(\{(x, y) : x + y \in S\}) = 0$. Let $\mathcal{T} \supseteq \{(x, y) : x + y \in S\}$ be a Borel hull for $\nu_i \times \nu_i$, so $(\nu_i \times \nu_i)(\mathcal{T}) = 0$. By Tonelli's theorem, the Borel set $N_i := \{x \in \mathbb{R}^n : \nu_i(\{y : (x, y) \in \mathcal{T}\}) \ne 0\}$ satisfies $\mathcal{H}^s(N_i \cap S_i) = \nu_i(N_i) = 0$. Yet if $\mathcal{H}^s(S_i) \ne 0$, then for every $x \in S_i$ closure of $S$ under addition ensures $S_i \subseteq \{y : (x, y) \in \mathcal{T}\}$, so $\nu_i(\{y : (x, y) \in \mathcal{T}\}) = \mathcal{H}^s(S_i) \ne 0$, meaning $S_i \subseteq N_i \cap S_i$ and hence $\mathcal{H}^s(S_i) = 0$. Summing over $i$ yields $\mathcal{H}^s(S) = 0$.
+
+Finally, Theorem 1.1 follows immediately from (1.6) at $E_1 = E_2 = E_3 = E$ upon factoring out the finite scalar $\mathcal{H}^s(E)^{-2}$ from $(\mu_E \times \mu_E)(\{(x, y) : x + y \in E\})$.
+
+\end{proof}
+
+\section{Bi-Lipschitz, Arithmetic-Progression, and Iterated Linear Extensions}
+
+\begin{proof}[Proof of Theorem 1.4]
+
+\emph{Part 1.} If $s < 0$, Proposition 2.1(1) forces $\mathcal{H}^s(E_1) = 0$ and the claim is trivial; since $s \ne 0$, assume $s > 0$. Suppose $f_i : \mathbb{R}^n \to \mathbb{R}^n$ is $L_i$-Lipschitz and $K_i$-antilipschitz ($d(x, y) \le K_i d(f_i(x), f_i(y))$) for $i = 1, 2$. Cover $E_3 \subseteq \bigcup_{\ell = 0}^\infty F_{3, \ell}$ with $\mathcal{H}^s(F_{3, \ell}) < \infty$ and let $B_3 := \bigcup_{\ell = 0}^\infty \widetilde{F}_{3, \ell}$ be the union of their Borel hulls. Because $\mathcal{H}^s(f_i(X)) \le L_i^s \mathcal{H}^s(X)$ for every $X \subseteq \mathbb{R}^n$, the images $G_1 := f_1(E_1)$ and $G_2 := f_2(E_2)$, together with $G_3 := B_3 - v$, are $\sigma$-finite for $\mathcal{H}^s$. By Theorem 1.3(2), the set $N_{\mathrm{bad}} := \{w \in G_2 : \mathcal{H}^s((G_1 + w) \cap G_3) \ne 0\}$ satisfies $\mathcal{H}^s(N_{\mathrm{bad}}) = 0$. By antilipschitz preimage control,
+
+\begin{equation}\tag{5.1}
+\mathcal{H}^s\bigl(f_2^{-1}(N_{\mathrm{bad}})\bigr) \le K_2^s\,\mathcal{H}^s(N_{\mathrm{bad}}) = 0.
+\end{equation}
+
+Set $\mathcal{S}' := \{(x, y) \in \mathbb{R}^n \times \mathbb{R}^n : f_1(x) + f_2(y) + v \in B_3\}$, which is Borel (since $f_1, f_2$ are continuous) and contains $\{(x, y) : f_1(x) + f_2(y) + v \in E_3\}$. For every $y \in E_2 \setminus f_2^{-1}(N_{\mathrm{bad}})$, we have $f_2(y) \in G_2 \setminus N_{\mathrm{bad}}$, so $\mathcal{H}^s(G_1 \cap (G_3 - f_2(y))) = \mathcal{H}^s((G_1 + f_2(y)) \cap G_3) = 0$; since $\{x \in E_1 : (x, y) \in \mathcal{S}'\} \subseteq f_1^{-1}(G_1 \cap (G_3 - f_2(y)))$, antilipschitz control for $f_1$ yields
+
+\begin{equation}\tag{5.2}
+(\mathcal{H}^s\res E_1)\bigl(\{x : (x, y) \in \mathcal{S}'\}\bigr) \le K_1^s\,\mathcal{H}^s\bigl(G_1 \cap (G_3 - f_2(y))\bigr) = 0.
+\end{equation}
+
+Hence $\{y \in E_2 : (\mathcal{H}^s\res E_1)(\{x : (x, y) \in \mathcal{S}'\}) \ne 0\} \subseteq f_2^{-1}(N_{\mathrm{bad}})$ is $\mathcal{H}^s$-null by (5.1), and integrating over $y$ via Tonelli's theorem establishes (1.7).
+
+\emph{Part 2.} Take $E_1 = E_2 = E_3 = E$ and $v = 0$ in (1.7): $(f_1, f_2) = (\mathrm{id}, \mathrm{id})$ gives sums $x + y$; $(f_1, f_2) = (\mathrm{id}, -\mathrm{id})$ gives differences $x - y$; and $(f_1, f_2) = (\frac{1}{2}\mathrm{id}, \frac{1}{2}\mathrm{id})$ (Lipschitz with constant $1/2$ and antilipschitz with constant $2$) gives midpoints $\frac{1}{2}(x + y)$.
+
+\emph{Part 3.} Let $B \supseteq E$ be a Borel hull with $\mathcal{H}^s(B) = \mathcal{H}^s(E) < \infty$. Every continuous linear equivalence $T \in \mathrm{GL}_n(\mathbb{R})$ is bi-Lipschitz (with Lipschitz constant $\|T\|$ and antilipschitz constant $\|T^{-1}\|$). We prove by induction on $r \ge 0$ that for $m = r + 2$, any $T_0, \ldots, T_{m - 1} \in \mathrm{GL}_n(\mathbb{R})$, and any $w \in \mathbb{R}^n$, one has $\mu_E^{\otimes m}(\{x : \sum_{i = 0}^{m - 1} T_i(x_i) + w \in B\}) = 0$. The base case $r = 0$ ($m = 2$) is immediate from (1.7) applied to $(E, E, B)$, $(T_0, T_1)$, and $w$. For the inductive step from $r + 2$ to $r + 3$, decomposing $\mu_E^{\otimes (r + 3)}$ as $\mu_E \times \mu_E^{\otimes (r + 2)}$ along the first coordinate $x_0$ and applying Tonelli's theorem expresses the probability as $\int_{\mathbb{R}^n} \mu_E^{\otimes (r + 2)}(\{x' : \sum_{j = 0}^{r + 1} T_{j + 1}(x'_j) + (T_0(x_0) + w) \in B\})\,d\mu_E(x_0)$, whose integrand vanishes identically by the induction hypothesis with shifted vector $T_0(x_0) + w$. Monotonicity from $E \subseteq B$ yields (1.8), and setting $T_i = \mathrm{id}$ and $v = 0$ gives the $m$-fold sum corollary.
+
+\end{proof}
+
+\section{Explicit Cantor Non-Vacuity, Sharp Integer Dichotomy, and Quantitative Data}
+
+\subsection{Proof of Theorem 1.5}
+
+\begin{proof}[Proof of Theorem 1.5]
+
+\emph{Part 1 (Self-similar Cantor bounds).} Fix $n \ge 1$ and $s \in (0, n)$, and set $\lambda := 2^{-n/s}$. Since $n / s > 1$, we have $0 < \lambda < 2^{-1} = 1/2$, $\lambda^s = 2^{-n}$, and positive sibling gap $g := 1 - 2\lambda = 1 - 2^{1 - n/s} > 0$. For each level $m \in \mathbb{N}$ and each binary digit array $w : \{0, \ldots, m - 1\} \times \{0, \ldots, n - 1\} \to \{0, 1\}$, define the corner vector $c(w) \in \mathbb{R}^n$ and closed cube $Q(w) \subseteq [0, 1]^n$ by
+
+\begin{equation}\tag{6.1}
+c(w)_i := \sum_{j = 0}^{m - 1} w(j, i)(1 - \lambda)\lambda^j, \qquad Q(w) := \bigl\{ x \in \mathbb{R}^n : \forall i,\ c(w)_i \le x_i \le c(w)_i + \lambda^m \bigr\},
+\end{equation}
+
+so $C_\lambda^n = \bigcap_{m = 0}^\infty \bigcup_w Q(w)$. Being a closed subset of $[0, 1]^n \subseteq \overline{B}(0, \sqrt{n})$, $C_\lambda^n$ is compact. If $m \le M$ and $u|_{m}$ denotes the restriction of a level-$M$ array $u$ to $\{0, \ldots, m - 1\}$, then $Q(u) \subseteq Q(u|_m)$ (since both $[0, \lambda^{r + 1}]$ and $[(1 - \lambda)\lambda^r, \lambda^r]$ lie in $[0, \lambda^r]$), and the zero-extended corner $c(u)$ belongs to $C_\lambda^n \cap Q(u)$, so every $C_\lambda^n \cap Q(u)$ is nonempty. Furthermore, if $w_1 \ne w_2$ are distinct level-$(m + 1)$ arrays and $t_0 \in \{0, \ldots, m\}$ is the least level with $w_1(t_0, i) \ne w_2(t_0, i)$ for some coordinate $i$, then for all $x \in Q(w_1)$ and $y \in Q(w_2)$ prefix nesting gives $|x_i - y_i| \ge (1 - \lambda)\lambda^{t_0} - \lambda^{t_0 + 1} = g\lambda^{t_0} \ge g\lambda^m$, hence $\|x - y\| \ge g\lambda^m$.
+
+For the upper bound in (1.9), at each level $m$ there are $2^{m n}$ cubes $Q(w)$, each of diameter at most $\sqrt{n}\,\lambda^m \to 0$, and $\sum_w (\mathrm{diam}\,Q(w))^s \le 2^{m n} (\sqrt{n}\,\lambda^m)^s = n^{s/2} (2^n \lambda^s)^m = n^{s/2}$; taking $\liminf_{m \to \infty}$ yields $\mathcal{H}^s(C_\lambda^n) \le n^{s/2}$.
+
+For the lower bound in (1.9), fix any $\varepsilon \in (0, 1)$ and any countable cover $C_\lambda^n \subseteq \bigcup_{j = 0}^\infty U_j$ with $d_j := \mathrm{diam}\,U_j \le g / 4$. Choose inflation radii
+
+\[
+\eta_j := \min\Bigl(\frac{g}{4},\ \begin{cases} \frac{1}{2}(\varepsilon 2^{-(j + 1)})^{1/s} & \text{if } d_j = 0, \\ \frac{1}{2}((1 + \varepsilon)^{1/s} - 1) d_j & \text{if } d_j > 0 \end{cases}\Bigr) > 0,
+\]
+
+and form the open sets $V_j := \bigcup_{u \in U_j} B(u, \eta_j) \supseteq U_j$. Every pair $x, y \in V_j$ satisfies $\|x - y\| \le D_j := d_j + 2\eta_j \in (0, g)$, with $D_j^s \le (1 + \varepsilon) d_j^s + \varepsilon 2^{-(j + 1)}$. By compactness of $C_\lambda^n$, extract a finite subcover $C_\lambda^n \subseteq \bigcup_{j \in J} V_j$. For each $j \in J$, since $0 < D_j < g = g\lambda^0$ and $g\lambda^{m + 1} \to 0$, let $m_j \in \mathbb{N}$ be the least integer with $g\lambda^{m_j + 1} \le D_j$, so $D_j < g\lambda^{m_j}$. Put $M := 1 + \max_{j \in J} m_j$, so $m_j + 1 \le M$ for all $j \in J$. Assign to each of the $2^{n M}$ level-$M$ arrays $u$ an index $j(u) \in J$ such that $V_{j(u)} \cap Q(u) \ne \emptyset$ (using $C_\lambda^n \cap Q(u) \ne \emptyset$). Whenever $j(u_1) = j(u_2) = j$, the restrictions $u_1|_{m_j + 1}$ and $u_2|_{m_j + 1}$ must coincide (otherwise points in $V_j \cap Q(u_1)$ and $V_j \cap Q(u_2)$ would have distance at least $g\lambda^{m_j} > D_j$), leaving at most $2^{n(M - (m_j + 1))}$ possibilities for the remaining $M - (m_j + 1)$ levels of $u$. Counting all level-$M$ arrays gives $2^{n M} \le \sum_{j \in J} 2^{n(M - (m_j + 1))}$; dividing by $2^{n M}$ and using $2^{-n} = \lambda^s$ and $g\lambda^{m_j + 1} \le D_j$ gives
+
+\begin{equation}\tag{6.2}
+g^s \le \sum_{j \in J} g^s 2^{-n(m_j + 1)} = \sum_{j \in J} \bigl(g\lambda^{m_j + 1}\bigr)^s \le \sum_{j \in J} D_j^s \le (1 + \varepsilon)\sum_{j = 0}^\infty d_j^s + \varepsilon.
+\end{equation}
+
+Taking the infimum over all $(g / 4)$-covers yields $g^s \le (1 + \varepsilon)\mathcal{H}^s(C_\lambda^n) + \varepsilon$, and letting $\varepsilon \downarrow 0$ along $(m + 2)^{-1}$ gives $(1 - 2^{1 - n/s})^s = g^s \le \mathcal{H}^s(C_\lambda^n)$.
+
+\emph{Part 2 (Integer-dimension cube witnesses).} Fix $0 \le k \le n$ and consider the linear isometric embedding $\iota : \mathbb{R}^k \to \mathbb{R}^n$ mapping $(y_0, \ldots, y_{k - 1})$ to $(y_0, \ldots, y_{k - 1}, 0, \ldots, 0)$, which sends the compact cube $Q_k := [-1, 1]^k \subseteq \mathbb{R}^k$ onto $E_{n, k}$. Since $\mathcal{H}^k$ on $\mathbb{R}^k$ is an additive Haar measure and $B(0, 1) \subseteq Q_k$ with $Q_k$ compact, we have $0 < \mathcal{H}^k(E_{n, k}) = \mathcal{H}^k(Q_k) < \infty$ (specifically, with $\omega_k = \pi^{k/2} / \Gamma(k/2 + 1)$, the unnormalized measure satisfies $\mathcal{H}^k = (2^k / \omega_k)\,\mathcal{L}^k$ on $\mathbb{R}^k$ so $\mathcal{H}^k(E_{n, k}) = 4^k / \omega_k$, whereas the standard normalized $k$-dimensional Hausdorff measure equals $2^k$). By uniqueness of additive Haar measure on $\mathbb{R}^k$, $\mathcal{H}^k = c_k \mathcal{L}^k$ with $c_k \in (0, \infty)$, so the constant $c_k$ cancels identically in the normalization: $\mu_{Q_k} = \mathcal{L}^k(Q_k)^{-1}(\mathcal{L}^k\res Q_k) = \nu^{\otimes k}$, where $\nu = \frac{1}{2}(\mathcal{L}^1\res [-1, 1])$, and $\mu_{E_{n, k}} = \iota_*(\mu_{Q_k})$. In dimension $1$, for each $y \in [-1, 1]$ the slice $\{x \in [-1, 1] : x + y \in [-1, 1]\}$ has length $2 - |y|$, and shifting $[-1, 0)$ by $+1$ yields
+
+\begin{equation}\tag{6.3}
+\int_{-1}^1 (2 - |y|)\,dy = \int_0^1 (1 + y)\,dy + \int_0^1 (2 - y)\,dy = \int_0^1 3\,dy = 3, \qquad (\nu \times \nu)\bigl(\{x + y \in [-1, 1]\}\bigr) = \frac{3}{4}.
+\end{equation}
+
+By coordinate independence (Tonelli's theorem and induction on $k$) and additivity and injectivity of $\iota$, we conclude $(\mu_{E_{n, k}} \times \mu_{E_{n, k}})(\{(x, y) : x + y \in E_{n, k}\}) = (\mu_{Q_k} \times \mu_{Q_k})(\{(u, w) : u + w \in Q_k\}) = (3 / 4)^k > 0$.
+
+\emph{Part 3 (Sharp dimension dichotomy).} If $s = k$ for some $k \in \{0, 1, \ldots, n\}$, part 2 exhibits the compact (hence Borel) witness $E_{n, k}$ failing (1.11). Conversely, assume $s \notin \{0, 1, \ldots, n\}$ and let $E \subseteq \mathbb{R}^n$ be any set with $0 < \mathcal{H}^s(E) < \infty$. If $s \notin \mathbb{Z}$, Theorem 1.1 gives $(\mu_E \times \mu_E)(\{(x, y) : x + y \in E\}) = 0$; if $s \in \mathbb{Z}$, then either $s < 0$ or $s > n$, both of which contradict $0 < \mathcal{H}^s(E) < \infty$ by Proposition 2.1.
+
+\end{proof}
+
+\subsection{Quantitative summary tables}
+
+\subsection{Quantitative summary tables}
+
+Table~\ref{tab:params} records representative values (computed to 120-digit precision) of the explicit approximate-period rigidity parameters from (1.5) at $t = s$, together with the two-sided Cantor measure bounds from (1.9). In dimension $n = 1$ with $s \in (0, 1)$ ($k = 0$), the expressions in (1.5) simplify to $\varepsilon_0 = \gamma_0 = \frac{1}{48} \cdot 4^{-1/s}$ (strictly less than $\frac{1}{48} < \frac{1}{5}$), $N_{\mathrm{grid}} = \lceil 384 \cdot 4^{1/s} \rceil$, and $K = 4 \cdot 24^{2s} N_{\mathrm{grid}}$; in particular, at $(n, s) = (1, 1/4)$ one obtains the exact integers $N_{\mathrm{grid}} = 98304 = 3 \cdot 2^{15}$, $M = 9 \cdot 2^{26} + 1 = 603979777$, and $\eta(1, 1/4, 1/4) = 1 / 4831838216$, and at $(n, s) = (1, 1/2)$ one obtains $N_{\mathrm{grid}} = 6144 = 3 \cdot 2^{11}$, $M = 1179648^2 + 1 = 1391569403905$, and $\eta(1, 1/2, 1/2) = 1 / 11132555231240$. At the middle-thirds Cantor dimension $s = \log 2 / \log 3$, one obtains $\varepsilon_0 = 1 / 432$, $N_{\mathrm{grid}} = 3456$, $\lambda = 1 / 3$, and the bound $1/2 \le \mathcal{H}^s(C_{1/3}^1) \le 1$, within a factor of $2$ of the classical value $\mathcal{H}^s(C_{1/3}^1) = 1$.
+
+\begin{table}[htbp]
+\centering
+\caption{Explicit approximate-period rigidity parameters (at $t = s$) from (1.5) and self-similar Cantor bounds from (1.9) for representative pairs $(n, s)$ with $s \in (0, n) \setminus \mathbb{Z}$.}
+\label{tab:params}
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}lclrrcc@{}}
+\toprule
+$(n, s)$ & $k$ & $\varepsilon_0(n, s, s)$ & $N_{\mathrm{grid}}(n, s, s)$ & $\log_{10}(1 / \eta)$ & $\lambda = 2^{-n/s}$ & $[(1 - 2\lambda)^s,\, n^{s/2}]$ \\
+\midrule
+$(1,\, 1/4)$ & $0$ & $1/12288 \approx 8.14 \times 10^{-5}$ & $98304$ & $9.68$ & $0.062500$ & $[0.967168,\, 1.000000]$ \\
+$(1,\, 1/2)$ & $0$ & $1/768 \approx 1.30 \times 10^{-3}$ & $6144$ & $13.05$ & $0.250000$ & $[0.707107,\, 1.000000]$ \\
+$(1,\, \log 2 / \log 3)$ & $0$ & $1/432 \approx 2.31 \times 10^{-3}$ & $3456$ & $17.66$ & $0.333333$ & $[0.500000,\, 1.000000]$ \\
+$(1,\, 3/4)$ & $0$ & $3.28 \times 10^{-3}$ & $2439$ & $26.35$ & $0.396850$ & $[0.306107,\, 1.000000]$ \\
+$(2,\, 1/2)$ & $0$ & $1/768 \approx 1.30 \times 10^{-3}$ & $8689$ & $21.70$ & $0.062500$ & $[0.935414,\, 1.189207]$ \\
+$(2,\, 3/2)$ & $1$ & $3.14 \times 10^{-8}$ & $22954476203302205$ & $77.26$ & $0.396850$ & $[0.093702,\, 1.681793]$ \\
+$(3,\, 3/2)$ & $1$ & $2.09 \times 10^{-8}$ & $63255097931317898$ & $113.18$ & $0.250000$ & $[0.353553,\, 2.279507]$ \\
+$(3,\, 5/2)$ & $2$ & $3.36 \times 10^{-13}$ & $1.46 \times 10^{39}$ & $253.47$ & $0.435275$ & $[0.006029,\, 3.948222]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:cubes} summarizes the complementary integer-dimension witnesses $E_{n, k} = [-1, 1]^k \times \{0\}^{n - k}$ ($0 \le k \le n$) from Theorem 1.5(2), displaying both the standard normalized Hausdorff measure $2^k$ and the unnormalized value $\mathcal{H}^k(E_{n, k}) = 4^k / \omega_k$ alongside the normalization-invariant additive return probability $(3 / 4)^k$. At $k = 0$ one has $E_{n, 0} = \{0\}$ and return probability $1$; at $k = 1$ the return probability $3 / 4$ matches the universal upper bound $1 - 1/4 = 3/4$ for all positive-dimensional Hausdorff sets from \cite{River2026a}.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact integer-dimension cube witnesses $E_{n, k} = [-1, 1]^k \times \{0\}^{n - k}$ ($0 \le k \le n$) in Theorem~1.5(2)--(3).}
+\label{tab:cubes}
+\small
+\begin{tabular}{@{}crllc@{}}
+\toprule
+$k$ & $\mathcal{L}^k([-1, 1]^k)$ & Unnormalized $\mathcal{H}^k(E_{n, k}) = 4^k / \omega_k$ & $(\mu_{E_{n, k}} \times \mu_{E_{n, k}})(\{x + y \in E_{n, k}\})$ & Decimal \\
+\midrule
+$0$ & $1$ & $1$ & $1$ & $1.000000$ \\
+$1$ & $2$ & $2$ & $3/4$ & $0.750000$ \\
+$2$ & $4$ & $16 / \pi \approx 5.092958$ & $9/16$ & $0.562500$ \\
+$3$ & $8$ & $48 / \pi \approx 15.278875$ & $27/64$ & $0.421875$ \\
+$4$ & $16$ & $512 / \pi^2 \approx 51.876446$ & $81/256$ & $0.316406$ \\
+$5$ & $32$ & $1920 / \pi^2 \approx 194.536673$ & $243/1024$ & $0.237305$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Formal verification}
+
+All definitions, intermediate lemmas, and main results of this paper have been machine-checked in Lean~4 using Mathlib in the self-contained module \leanid{Mathoverflow516828.lean} (5,155 lines, four Mathlib imports), organized within the namespace \leandecl{Mathoverflow516828}{41}. The module exports 8 public definitions and 20 theorems, indexed with their starting line numbers in Table~\ref{tab:lean}. Every theorem compiles without \leanid{sorry}, custom axioms, or reflection tactics, and depends solely on the three standard Lean axioms \leanid{propext}, \leanid{Classical.choice}, and \leanid{Quot.sound}.
+
+\begin{table}[htbp]
+\centering
+\caption{Exported definitions and theorems in \leanid{Mathoverflow516828.lean}.}
+\label{tab:lean}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Declaration & Kind & Paper reference \\
+\midrule
+\leandecl{normalizedHausdorff}{46} & Def. & $\mu_E$ in (1.2) \\
+\leandecl{IsSigmaFiniteHausdorff}{52} & Def. & $\sigma$-finite $\mathcal{H}^t$-set \\
+\leandecl{upperHausdorffDensity}{57} & Def. & $\Theta^{*s}(A, x)$ in (2.3) \\
+\leandecl{approxPeriodThreshold}{67} & Def. & $\eta(n, s, t)$ in (1.5) \\
+\leandecl{approxPeriodSet}{82} & Def. & $P_{s, \eta}(A)$ in (1.4) \\
+\leandecl{exactSymmetrySet}{90} & Def. & $\mathrm{Sym}_s(A)$ in (1.4) \\
+\leandecl{selfSimilarCantor}{98} & Def. & Cantor cube $C_\lambda^n$ \\
+\leandecl{embeddedCube}{108} & Def. & Cube $E_{n, k}$ \\
+\leandecl{isProbabilityMeasure\_normalizedHausdorff}{117} & Thm. & $\mu_E(\mathbb{R}^n) = 1$ \\
+\leandecl{hausdorffMeasure\_eq\_zero\_or\_top\_of\_neg}{130} & Prop. & Proposition 2.1(1) \\
+\leandecl{hausdorffMeasure\_univ\_eq\_zero\_of\_gt\_dim}{144} & Prop. & Proposition 2.1(2) \\
+\leandecl{ae\_upperHausdorffDensity\_mem\_Icc}{982} & Prop. & Proposition 2.3 \\
+\leandecl{approxPeriodThreshold\_mem\_Ioo}{1188} & Lem. & $\eta(n, s, t) \in (0, 1)$ \\
+\leandecl{approx\_period\_hausdorff\_zero}{2889} & Thm. & Theorem 1.2 (periods) \\
+\leandecl{exact\_symmetry\_hausdorff\_zero}{2918} & Thm. & Theorem 1.2 (symmetries) \\
+\leandecl{sigma\_finite\_sumset\_measure\_zero}{3317} & Thm. & Theorem 1.3(1) \\
+\leandecl{ae\_translate\_inter\_hausdorff\_zero}{3448} & Thm. & Theorem 1.3(2) \\
+\leandecl{convolution\_mutuallySingular\_hausdorff}{3520} & Thm. & Theorem 1.3(3) \\
+\leandecl{additive\_subsemigroup\_hausdorff\_zero}{3553} & Thm. & Theorem 1.3(4) \\
+\leandecl{mathoverflow\_516828}{3607} & Thm. & Theorem 1.1 (general $E$) \\
+\leandecl{mathoverflow\_516828\_measurable}{3627} & Thm. & Theorem 1.1 (Borel $E$) \\
+\leandecl{bilipschitz\_sum\_measure\_zero}{3662} & Thm. & Theorem 1.4(1) \\
+\leandecl{sum\_diff\_midpoint\_measure\_zero}{3797} & Thm. & Theorem 1.4(2) \\
+\leandecl{iterated\_linear\_combination\_measure\_zero}{3850} & Thm. & Theorem 1.4(3) \\
+\leandecl{iterated\_sum\_measure\_zero}{3949} & Cor. & Theorem 1.4(3), $T_i = \mathrm{id}$ \\
+\leandecl{selfSimilarCantor\_hausdorffMeasure\_bounds}{4398} & Thm. & Theorem 1.5(1) \\
+\leandecl{embeddedCube\_sum\_prob\_eq}{4881} & Thm. & Theorem 1.5(2) \\
+\leandecl{almost\_sure\_nonclosure\_iff}{5112} & Thm. & Theorem 1.5(3) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+
+\begin{thebibliography}{99}
+
+\bibitem{Davies1952}
+R.~O. Davies, \emph{Subsets of finite measure in analytic sets}, Indag. Math. \textbf{14} (Nederl. Akad. Wetensch. Proc. Ser. A \textbf{55}) (1952), 488--489, \url{https://doi.org/10.1016/S1385-7258(52)50068-4}.
+
+\bibitem{ElekesKeleti2006}
+M.~Elekes and T.~Keleti, \emph{Borel sets which are null or non-$\sigma$-finite for every translation invariant measure}, Adv. Math. \textbf{201} (2006), no.~1, 102--115, \url{https://doi.org/10.1016/j.aim.2004.11.009}.
+
+\bibitem{ErdosVolkmann1966}
+P.~Erd\H{o}s and B.~Volkmann, \emph{Additive Gruppen mit vorgegebener Hausdorffscher Dimension}, J. Reine Angew. Math. \textbf{221} (1966), 203--208, \url{https://doi.org/10.1515/crll.1966.221.203}.
+
+\bibitem{Falconer1985}
+K.~J. Falconer, \emph{The Geometry of Fractal Sets}, Cambridge Tracts in Math., vol.~85, Cambridge Univ. Press, Cambridge, 1985, \url{https://doi.org/10.1017/CBO9780511623738}.
+
+\bibitem{Federer1996}
+H.~Federer, \emph{Geometric Measure Theory}, reprint of the 1969 edition, Classics in Math., Springer-Verlag, Berlin, 1996, \url{https://doi.org/10.1007/978-3-642-62010-2}.
+
+\bibitem{Korner2008}
+T.~W. K\"orner, \emph{Hausdorff dimension of sums of sets with themselves}, Studia Math. \textbf{188} (2008), no.~3, 287--295, \url{https://doi.org/10.4064/sm188-3-4}.
+
+\bibitem{Marstrand1954}
+J.~M. Marstrand, \emph{Some fundamental geometrical properties of plane sets of fractional dimensions}, Proc. Lond. Math. Soc. (3) \textbf{4} (1954), no.~1, 257--302, \url{https://doi.org/10.1112/plms/s3-4.1.257}.
+
+\bibitem{Mattila1995}
+P.~Mattila, \emph{Geometry of Sets and Measures in Euclidean Spaces}, Cambridge Stud. Adv. Math., vol.~44, Cambridge Univ. Press, Cambridge, 1995, \url{https://doi.org/10.1017/CBO9780511623813}.
+
+\bibitem{Preiss1987}
+D.~Preiss, \emph{Geometry of measures in $\mathbf{R}^n$: distribution, rectifiability, and densities}, Ann. of Math. (2) \textbf{125} (1987), no.~3, 537--643, \url{https://doi.org/10.2307/1971410}.
+
+\bibitem{River2026a}
+Nate River, \emph{Can fractal sets be almost closed under addition}, MathOverflow question 511327, May 15, 2026, \url{https://mathoverflow.net/questions/511327}.
+
+\bibitem{River2026b}
+Nate River, \emph{Are sets of non-integer dimension almost surely not closed under addition}, MathOverflow question 516828, November 10, 2026, \url{https://mathoverflow.net/questions/516828}.
+
+\end{thebibliography}
+
+\end{document}

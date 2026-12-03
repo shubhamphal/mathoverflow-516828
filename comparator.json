@@ -1,0 +1,32 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mathoverflow516828.isProbabilityMeasure_normalizedHausdorff",
+    "Mathoverflow516828.hausdorffMeasure_eq_zero_or_top_of_neg",
+    "Mathoverflow516828.hausdorffMeasure_univ_eq_zero_of_gt_dim",
+    "Mathoverflow516828.ae_upperHausdorffDensity_mem_Icc",
+    "Mathoverflow516828.approxPeriodThreshold_mem_Ioo",
+    "Mathoverflow516828.approx_period_hausdorff_zero",
+    "Mathoverflow516828.exact_symmetry_hausdorff_zero",
+    "Mathoverflow516828.sigma_finite_sumset_measure_zero",
+    "Mathoverflow516828.ae_translate_inter_hausdorff_zero",
+    "Mathoverflow516828.convolution_mutuallySingular_hausdorff",
+    "Mathoverflow516828.additive_subsemigroup_hausdorff_zero",
+    "Mathoverflow516828.mathoverflow_516828",
+    "Mathoverflow516828.mathoverflow_516828_measurable",
+    "Mathoverflow516828.bilipschitz_sum_measure_zero",
+    "Mathoverflow516828.sum_diff_midpoint_measure_zero",
+    "Mathoverflow516828.iterated_linear_combination_measure_zero",
+    "Mathoverflow516828.iterated_sum_measure_zero",
+    "Mathoverflow516828.selfSimilarCantor_hausdorffMeasure_bounds",
+    "Mathoverflow516828.embeddedCube_sum_prob_eq",
+    "Mathoverflow516828.almost_sure_nonclosure_iff"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,209 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Almost-Sure Additive Non-Closure and Approximate-Period Rigidity for Sets of Non-Integer Hausdorff Dimension (MathOverflow 516828)"
+  description: >-
+    Self-contained Lean 4 affirmative resolution of MathOverflow question 516828
+    (posed by Nate River on November 10, 2026), together with the companion
+    19-page AMS LaTeX paper in paper/mathoverflow_516828.tex. Proves that for
+    every ambient dimension n, every non-integer real s, and every subset E of
+    Euclidean n-space with nonzero finite s-dimensional Hausdorff measure
+    (without assuming E is measurable), two independent samples from the
+    normalized s-Hausdorff probability measure on E have sum in E with
+    probability 0. Builds the proof from first principles via a spherical upper
+    s-density sandwich, an explicit closed-form approximate-period and symmetry
+    rigidity theorem for sigma-finite-H^t subsets (t >= s), and a
+    double-L^1-separability transfer yielding asymmetric sigma-finite triple
+    vanishing, convolution mutual singularity, H^s-nullity of sigma-finite
+    additive subsemigroups, nonlinear bi-Lipschitz and m-fold invertible linear
+    extensions, explicit compact Cantor non-vacuity for all n >= 1 and
+    s in (0, n), and the complete dimension dichotomy with exact return
+    probability (3/4)^k on embedded compact k-cubes for 0 <= k <= n.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv: ["math.CA", "math.PR", "math.MG"]
+  msc2020: ["28A78", "11B13", "49Q15", "60D05"]
+
+sources:
+  - title: "Almost-Sure Additive Non-Closure and Approximate-Period Rigidity for Sets of Non-Integer Hausdorff Dimension"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/mathoverflow_516828.tex"
+    relationship: "other"
+    note: "Original affirmative resolution of MathOverflow question 516828, quantitative approximate-period and symmetry rigidity, sigma-finite triple and convolution singularity theorems, additive subsemigroup nullity, bi-Lipschitz and m-fold invertible linear extensions, self-similar Cantor non-vacuity, and sharp integer dimension dichotomy; formalized in Mathoverflow516828.lean with companion paper paper/mathoverflow_516828.{tex,pdf}."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Are sets of non-integer dimension almost surely not closed under addition?"
+    authors:
+      - "Nate River"
+    type: "website"
+    location: "https://mathoverflow.net/questions/516828"
+    relationship: "background"
+    note: "Source MathOverflow question 516828 (asked November 10, 2026), asking whether independent samples x, y from the normalized s-dimensional Hausdorff probability measure on any subset E of R^n with nonzero finite s-dimensional Hausdorff measure and non-integer s satisfy P(x + y in E) = 0, together with Willie Wong's comment on non-expanding sumsets and Nate River's earlier question 511327."
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Complete self-contained proof in Mathoverflow516828 of all twenty exported
+    theorems, covering normalized Hausdorff probability measures, degenerate
+    dimension regimes s < 0 and s > n, the Vitali spherical upper s-density
+    sandwich [2^(-s), 5^s], explicit quantitative approximate-period and exact
+    symmetry rigidity for all t >= s, asymmetric sigma-finite triple vanishing,
+    almost-everywhere translate intersection nullity, convolution mutual
+    singularity, H^s-nullity of sigma-finite additive subsemigroups,
+    unconditional and Borel resolutions of MathOverflow question 516828,
+    bi-Lipschitz sumset, difference/midpoint, and m-fold GL_n(R) extensions,
+    explicit self-similar Cantor cube bounds, exact (3/4)^k additive return
+    probability on embedded k-cubes, and the necessary and sufficient dimension
+    classification s not in {0, 1, ..., n}.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: "Gemini multi-agent system performing mathematical proof discovery, Lean 4 formalization, independent referee and comparator verification, and companion AMS LaTeX paper authoring."
+      cost:
+        wall_time: "approximately 2 hours end-to-end"
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: "Problem sourced from MathOverflow question 516828 (November 10, 2026); formalized directly over four Mathlib imports without sorry, decide tactic, native_decide, heartbeat overrides, or custom axioms, and audited independently."
+  spend_usd: "not tracked"
+  notes: "Human author directed problem selection, prior-art verification, and submission review; Gemini agents developed the density, Frostman simplex-grid approximate-period rigidity, double-L^1-separability transfer, bi-Lipschitz, Cantor non-vacuity, and integer dichotomy proofs, formalized Mathoverflow516828.lean, and prepared paper/mathoverflow_516828.tex."
+
+fidelity:
+  divergences: >-
+    None. Mathlib's MeasureTheory.Measure.hausdorffMeasure s on
+    EuclideanSpace Real (Fin n) defines unnormalized s-dimensional Hausdorff
+    measure (differing from any positive geometric normalization by a finite
+    positive factor that leaves nonzero finiteness and normalizedHausdorff s E
+    identically unchanged); mathoverflow_516828 proves P(x + y in E) = 0 for all
+    n : Nat, all non-integer s : Real, and all E with nonzero finite H^s(E)
+    without requiring MeasurableSet E; mathoverflow_516828_measurable records
+    the Borel specialization; selfSimilarCantor_hausdorffMeasure_bounds verifies
+    non-vacuity across all n >= 1 and s in (0, n); and embeddedCube_sum_prob_eq
+    and almost_sure_nonclosure_iff establish sharpness at every integer
+    dimension k in {0, 1, ..., n}.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: "Verified via the Lean 4 kernel, leanchecker, and comparator across all twenty exported theorems (zero sorry, zero decide tactic or native_decide, zero maxHeartbeats overrides, strictly standard axioms propext, Classical.choice, and Quot.sound), verbatim fidelity check against MathOverflow question 516828, 150-digit independent numerical verification of all explicit threshold parameters and witness measures, and programmatic declaration-level alignment check against paper/mathoverflow_516828.tex."
+
+alignment:
+  namespace: "Mathoverflow516828"
+  statements:
+    - source: "Equation (1.2) (paper/mathoverflow_516828.tex); normalized Hausdorff probability measure"
+      lean: "Mathoverflow516828.isProbabilityMeasure_normalizedHausdorff"
+      module: "Mathoverflow516828"
+      status: "proved"
+      note: "Proves that normalizedHausdorff s E is a Borel probability measure whenever H^s(E) is nonzero and finite, without assuming E is measurable."
+    - source: "Proposition 2.1(1) (paper/mathoverflow_516828.tex); negative-dimension Hausdorff dichotomy"
+      lean: "Mathoverflow516828.hausdorffMeasure_eq_zero_or_top_of_neg"
+      module: "Mathoverflow516828"
+      status: "proved"
+      note: "Proves that for s < 0, every subset E of R^n satisfies H^s(E) = 0 or H^s(E) = infinity."
+    - source: "Proposition 2.1(2) (paper/mathoverflow_516828.tex); super-ambient Hausdorff vanishing"
+      lean: "Mathoverflow516828.hausdorffMeasure_univ_eq_zero_of_gt_dim"
+      module: "Mathoverflow516828"
+      status: "proved"
+      note: "Proves that for s > n, the ambient space R^n has s-dimensional Hausdorff measure 0."
+    - source: "Proposition 2.3 (paper/mathoverflow_516828.tex); spherical upper s-density sandwich"
+      lean: "Mathoverflow516828.ae_upperHausdorffDensity_mem_Icc"
+      module: "Mathoverflow516828"
+      status: "proved"
+      note: "Proves that for s > 0 and Borel A in R^n with finite H^s(A), upperHausdorffDensity s A x lies in [2^(-s), 5^s] for (H^s.restrict A)-almost every x."
+    - source: "Equation (1.5) (paper/mathoverflow_516828.tex); threshold range"
+      lean: "Mathoverflow516828.approxPeriodThreshold_mem_Ioo"
+      module: "Mathoverflow516828"
+      status: "proved"
+      note: "Proves that the closed-form threshold approxPeriodThreshold n s t lies in (0, 1) for all n >= 1 and real s, t."
+    - source: "Theorem 1.2 (paper/mathoverflow_516828.tex); quantitative approximate-period rigidity"
+      lean: "Mathoverflow516828.approx_period_hausdorff_zero"
+      module: "Mathoverflow516828"
+      status: "proved"
+      note: "Proves that for n >= 1, non-integer s in (0, n), t >= s, and Borel s-set A, every sigma-finite-H^t subset H of approxPeriodSet s (approxPeriodThreshold n s t) A satisfies H^t(H) = 0."
+    - source: "Theorem 1.2 (paper/mathoverflow_516828.tex); exact measure-symmetry rigidity"
+      lean: "Mathoverflow516828.exact_symmetry_hausdorff_zero"
+      module: "Mathoverflow516828"
+      status: "proved"
+      note: "Proves that for non-integer s, t >= s, and Borel s-set A in R^n, every sigma-finite-H^t subset H of exactSymmetrySet s A satisfies H^t(H) = 0."
+    - source: "Theorem 1.3(1) (paper/mathoverflow_516828.tex); asymmetric sigma-finite sumset vanishing"
+      lean: "Mathoverflow516828.sigma_finite_sumset_measure_zero"
+      module: "Mathoverflow516828"
+      status: "proved"
+      note: "Proves that for non-integer s and arbitrary sigma-finite-H^s subsets E1, E2, E3 of R^n, ((H^s.restrict E1).prod (H^s.restrict E2)) {p | p.1 + p.2 in E3} = 0."
+    - source: "Theorem 1.3(2) (paper/mathoverflow_516828.tex); almost-everywhere translate intersection nullity"
+      lean: "Mathoverflow516828.ae_translate_inter_hausdorff_zero"
+      module: "Mathoverflow516828"
+      status: "proved"
+      note: "Proves that for non-integer s and sigma-finite-H^s subsets E1, E2, E3 of R^n, H^s((E1 + y) inter E3) = 0 for (H^s.restrict E2)-almost every y."
+    - source: "Theorem 1.3(3) (paper/mathoverflow_516828.tex); additive convolution mutual singularity"
+      lean: "Mathoverflow516828.convolution_mutuallySingular_hausdorff"
+      module: "Mathoverflow516828"
+      status: "proved"
+      note: "Proves that for non-integer s and sigma-finite-H^s subsets E1, E2, E3 of R^n, the additive convolution of H^s.restrict E1 and H^s.restrict E2 is mutually singular with H^s.restrict E3."
+    - source: "Theorem 1.3(4) (paper/mathoverflow_516828.tex); H^s-nullity of sigma-finite additive subsemigroups"
+      lean: "Mathoverflow516828.additive_subsemigroup_hausdorff_zero"
+      module: "Mathoverflow516828"
+      status: "proved"
+      note: "Proves that for non-integer s, every additively closed sigma-finite-H^s subset S of R^n satisfies H^s(S) = 0."
+    - source: "Theorem 1.1 (paper/mathoverflow_516828.tex); affirmative resolution of MathOverflow 516828"
+      lean: "Mathoverflow516828.mathoverflow_516828"
+      module: "Mathoverflow516828"
+      status: "proved"
+      note: "Proves unconditionally that for every n, every non-integer s, and every subset E of R^n with nonzero finite H^s(E), ((normalizedHausdorff s E).prod (normalizedHausdorff s E)) {p | p.1 + p.2 in E} = 0."
+    - source: "Theorem 1.1 (paper/mathoverflow_516828.tex); Borel-measurable specialization"
+      lean: "Mathoverflow516828.mathoverflow_516828_measurable"
+      module: "Mathoverflow516828"
+      status: "proved"
+      note: "Proves the Borel-measurable specialization of Theorem 1.1 under MeasurableSet E."
+    - source: "Theorem 1.4(1) (paper/mathoverflow_516828.tex); nonlinear bi-Lipschitz sumset vanishing"
+      lean: "Mathoverflow516828.bilipschitz_sum_measure_zero"
+      module: "Mathoverflow516828"
+      status: "proved"
+      note: "Proves that for non-integer s, sigma-finite-H^s triples E1, E2, E3, bi-Lipschitz maps f1, f2 on R^n, and shift v, ((H^s.restrict E1).prod (H^s.restrict E2)) {p | f1 p.1 + f2 p.2 + v in E3} = 0."
+    - source: "Theorem 1.4(2) (paper/mathoverflow_516828.tex); sums, differences, and midpoints"
+      lean: "Mathoverflow516828.sum_diff_midpoint_measure_zero"
+      module: "Mathoverflow516828"
+      status: "proved"
+      note: "Proves simultaneous probability-0 membership of x + y, x - y, and (1/2)(x + y) in E for independent samples x, y from normalizedHausdorff s E when s is non-integer."
+    - source: "Theorem 1.4(3) (paper/mathoverflow_516828.tex); m-fold invertible linear combinations"
+      lean: "Mathoverflow516828.iterated_linear_combination_measure_zero"
+      module: "Mathoverflow516828"
+      status: "proved"
+      note: "Proves that for non-integer s, nonzero finite H^s(E), m >= 2, continuous linear equivalences T_i on R^n, and shift v, m i.i.d. samples from normalizedHausdorff s E satisfy P(sum_i T_i(x_i) + v in E) = 0."
+    - source: "Theorem 1.4(3) (paper/mathoverflow_516828.tex); m-fold sumset vanishing"
+      lean: "Mathoverflow516828.iterated_sum_measure_zero"
+      module: "Mathoverflow516828"
+      status: "proved"
+      note: "Proves that for non-integer s, nonzero finite H^s(E), and m >= 2, m i.i.d. samples from normalizedHausdorff s E have sum in E with probability 0."
+    - source: "Theorem 1.5(1) (paper/mathoverflow_516828.tex); explicit self-similar Cantor non-vacuity"
+      lean: "Mathoverflow516828.selfSimilarCantor_hausdorffMeasure_bounds"
+      module: "Mathoverflow516828"
+      status: "proved"
+      note: "Proves that for n >= 1 and s in (0, n), the compact Cantor cube selfSimilarCantor n (2^(-n/s)) obeys (1 - 2^(1 - n/s))^s <= H^s <= n^(s/2), in particular 0 < H^s < infinity."
+    - source: "Theorem 1.5(2) (paper/mathoverflow_516828.tex); exact integer-dimension cube return probability"
+      lean: "Mathoverflow516828.embeddedCube_sum_prob_eq"
+      module: "Mathoverflow516828"
+      status: "proved"
+      note: "Proves that for 0 <= k <= n, embeddedCube n k = [-1, 1]^k x {0}^(n - k) is compact and Borel with nonzero finite H^k and exact additive return probability (3/4)^k."
+    - source: "Theorem 1.5(3) (paper/mathoverflow_516828.tex); necessary and sufficient dimension dichotomy"
+      lean: "Mathoverflow516828.almost_sure_nonclosure_iff"
+      module: "Mathoverflow516828"
+      status: "proved"
+      note: "Proves that universal vanishing of P(x + y in E) over all Borel subsets E of R^n with nonzero finite H^s(E) holds if and only if s is not in {0, 1, ..., n}."
